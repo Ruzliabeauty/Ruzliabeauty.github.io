@@ -53,6 +53,15 @@ nav a:hover{color:var(--rose)}
 .promise div{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 10px;font-weight:700;text-align:center}
 .promise div+div{border-inline-start:1px solid var(--line)}
 .promise svg{width:22px;height:22px;color:var(--rose);flex:none}
+.guar{background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.guar::before{content:"";position:absolute;inset:-40% auto auto -10%;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.12)}
+.gg{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,5vw,56px)}
+.seal{width:clamp(120px,16vw,170px);height:auto;filter:drop-shadow(0 8px 18px rgba(120,60,70,.25))}
+.guar h2{font:800 clamp(30px,4.6vw,50px)/1.15 Tajawal,sans-serif;margin:0 0 8px;text-wrap:balance}
+.guar .sub{font-size:clamp(20px,2.6vw,28px);font-weight:800;margin:0 0 12px;color:#fff6f8}
+.guar p{margin:0;font-size:17px;max-width:38em;color:#fff}
+.guar .btn{margin-top:20px;background:#fff;color:var(--rg);box-shadow:none}
+@media(max-width:600px){.gg{grid-template-columns:1fr;text-align:center;justify-items:center}}
 .shop{padding-block:clamp(40px,6vw,80px)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .shop h2{font:800 clamp(28px,4vw,40px)/1.1 Tajawal,sans-serif;margin:0}
@@ -116,7 +125,7 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 </style>
 </head>
 <body>
-<div class="top">توصيل لجميع المحافظات • الدفع عند الاستلام • اطلبي بسهولة عبر واتساب</div>
+<div class="top">أصلي 100% أو فلوسك بترجعلك • توصيل لجميع المحافظات • الدفع عند الاستلام</div>
 <header><div class="wrap hd">
   <a class="brand" href="#" aria-label="روزليا Ruzlia Beauty"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a>
   <nav aria-label="الأقسام">
@@ -140,10 +149,28 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 </div></section>
 
 <div class="promise">
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>منتجات أصلية 100%</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><a href="#guarantee" style="text-decoration:none">أصلي 100% أو فلوسك بترجع</a></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>توصيل لكل المحافظات</div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>الدفع عند الاستلام</div>
 </div>
+
+
+<section class="guar" id="guarantee"><div class="wrap gg">
+  <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="ختم ضمان أصلي 100%">
+    <circle cx="100" cy="100" r="94" fill="#fff"/>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="#e2b9bd" stroke-width="2" stroke-dasharray="3 5"/>
+    <circle cx="100" cy="100" r="72" fill="#fbe7f0"/>
+    <text x="100" y="72" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="17" font-weight="700" fill="#b8862b">ضمان</text>
+    <text x="100" y="114" text-anchor="middle" direction="ltr" font-family="Tajawal,sans-serif" font-size="38" font-weight="800" fill="#b06a76">100%</text>
+    <text x="100" y="148" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="24" font-weight="800" fill="#b06a76">أصلي</text>
+  </svg>
+  <div>
+    <h2>أصالتك مضمونة 100%</h2>
+    <p class="sub">مش أصلي؟ بنرجّعلك فلوسك فوراً!</p>
+    <p>في RUZLIA ثقتك أولويتنا. إذا تبيّن أن أي منتج غير أصلي، بنسترجعه وبنردلك كامل المبلغ مباشرة.</p>
+    <a class="btn" href="#shop">تسوقي بثقة</a>
+  </div>
+</div></section>
 
 <section class="wrap shop" id="shop">
   <div class="sh"><h2>تسوقي منتجاتنا</h2><div class="chips" id="chips"></div></div>
