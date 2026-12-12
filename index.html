@@ -113,6 +113,23 @@ nav a:hover{color:var(--rose)}
 .dot[aria-current]::after{width:18px;border-radius:4px;background:var(--rg)}
 .price.soon{font-size:14px;color:var(--mute);font-weight:700}
 .add.ask{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:var(--rg);border:1px solid var(--rose)}
+.ph{cursor:zoom-in}
+.shsel select{width:100%;min-height:40px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b06a76' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat;background-size:16px;background-position:left 10px center;-webkit-appearance:none;appearance:none;padding:0 12px;color:var(--ink);font:600 14px var(--f)}
+[dir=ltr] .shsel select{background-position:right 10px center}
+.shsel select.need{border-color:var(--rg);box-shadow:0 0 0 3px rgba(176,106,118,.2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shd{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--rg);background:#fbe7f0;border-radius:999px;padding:2px 10px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(255,247,250,.97);display:grid;place-items:center;padding:56px 12px 24px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:grid;gap:12px;justify-items:center;max-width:min(92vw,720px)}
+.lb img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(176,106,118,.18)}
+.lb figcaption{font-weight:700;color:var(--ink);text-align:center}
+#lbCount{color:var(--mute);font-weight:500;margin-inline-start:8px}
+.lbx{position:absolute;top:14px;inset-inline-end:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--rg);font-size:20px;box-shadow:0 4px 14px rgba(176,106,118,.2)}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--rg);font-size:30px;line-height:1;box-shadow:0 4px 14px rgba(176,106,118,.2)}
+.lbn[hidden]{display:none}
+.lbp{right:14px}.lbnx{left:14px}
+[dir=ltr] .lbp{right:auto;left:14px}[dir=ltr] .lbnx{left:auto;right:14px}
 .cb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cat{font-size:13px;color:var(--rose);font-weight:700}
 .card h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
@@ -314,6 +331,12 @@ form .wa{margin-top:6px}
     </form>
   </div>
 </aside>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true">
+  <button class="lbx" id="lbClose" data-ta="aria-label|close" aria-label="إغلاق">✕</button>
+  <button class="lbn lbp" id="lbPrev" aria-label="‹">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap" dir="ltr"></span> <span id="lbCount"></span></figcaption></figure>
+  <button class="lbn lbnx" id="lbNext" aria-label="›">›</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -343,8 +366,8 @@ const TR={
  lName:'Ad Soyad *',lPhone:'Telefon Numarası *',lCity:'Şehir',lAddr:'Adres',lNotes:'Notlar',send:'Siparişi WhatsApp’tan Gönder',fTitle:'Sipariş Bilgileri',pName:'Adını buraya yaz',pPhone:'Örnek: 07XXXXXXXX',pAddr:'Adres detayı (mahalle, sokak, bina no)',hAddr:'Örnek: El-Husn Mahallesi, Üniversite Caddesi, Bina 12, 2. kat',pNotes:'Siparişle ilgili notların (isteğe bağlı)'
 };
 const D={
- ar:{all:'الكل',perf:'عطور',makeup:'مكياج',skin:'عناية بالبشرة',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',errPhone:'رقم الهاتف غير صحيح، اكتبيه متل 07XXXXXXXX.',pickCity:'اختاري المدينة',view:'عرض السلة',soon:'السعر قريباً',ask:'اسألي عن السعر',photo:'صورة',cur:' د.أ',fx:''},
- tr:{all:'Tümü',perf:'Parfüm',makeup:'Makyaj',skin:'Cilt Bakımı',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',errPhone:'Telefon numarası geçersiz, 07XXXXXXXX şeklinde yaz.',pickCity:'Şehir seç',view:'Sepeti Gör',soon:'Fiyat yakında',ask:'Fiyatı Sor',photo:'Fotoğraf',cur:' ₺',fx:'Fiyatlar güncel kura göre Türk lirası olarak gösterilir; ödeme Ürdün dinarı (JD) ile yapılır.'}
+ ar:{all:'الكل',perf:'عطور',makeup:'مكياج',skin:'عناية بالبشرة',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',errPhone:'رقم الهاتف غير صحيح، اكتبيه متل 07XXXXXXXX.',pickCity:'اختاري المدينة',view:'عرض السلة',soon:'السعر قريباً',shade:'درجة',pickShade:'اختاري الدرجة',close:'إغلاق',ask:'اسألي عن السعر',photo:'صورة',cur:' د.أ',fx:''},
+ tr:{all:'Tümü',perf:'Parfüm',makeup:'Makyaj',skin:'Cilt Bakımı',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',errPhone:'Telefon numarası geçersiz, 07XXXXXXXX şeklinde yaz.',pickCity:'Şehir seç',view:'Sepeti Gör',soon:'Fiyat yakında',shade:'Ton',pickShade:'Ton seç',close:'Kapat',ask:'Fiyatı Sor',photo:'Fotoğraf',cur:' ₺',fx:'Fiyatlar güncel kura göre Türk lirası olarak gösterilir; ödeme Ürdün dinarı (JD) ile yapılır.'}
 };
 const P=[
  {id:'scrub',n:'Clean & Clear Daily Scrub',c:'skin',pr:5,imgs:['img/scrub.jpg'],d:{ar:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.',tr:'Salisilik asit ve doğal peeling tanecikleriyle günlük peeling; cildi temizler, siyah nokta görünümünü azaltır.'}},
@@ -352,13 +375,13 @@ const P=[
  {id:'mascara',n:'Essence I Love Extreme Mascara',c:'makeup',pr:3,imgs:['img/mascara.jpg'],d:{ar:'رموش أكثف وأكثر امتلاءً من أول لمسة، لمظهر جريء وحجم لافت.',tr:'İlk dokunuşta daha yoğun ve dolgun kirpikler; cesur bir görünüm, dikkat çeken hacim.'}},
  {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'skin',pr:5,imgs:['img/micellar.jpg'],d:{ar:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.',tr:'Makyajı temizler, cildi durulama gerektirmeden nazikçe arındırır; hassas ciltlere bile uygundur.'}},
  {id:'fixing',n:'Golden Rose Makeup Fixing Spray',c:'makeup',pr:5,imgs:['img/fixing.jpg'],d:{ar:'بخاخ تثبيت يطيل ثبات المكياج ويحافظ على مظهره المنعش طول اليوم.',tr:'Makyajın kalıcılığını uzatan, gün boyu taze görünümünü koruyan sabitleyici sprey.'}},
- {id:'fl-concealer',n:'Flormar Perfect Coverage Liquid Concealer',c:'makeup',pr:null,imgs:['img/concealer-1.jpg','img/concealer-2.jpg'],d:{ar:'كونسيلر سائل بتغطية عالية، بيخفي الهالات والعيوب، مع حماية من الضوء الأزرق.',tr:'Halkaları ve kusurları gizleyen yüksek kapatıcılı likit kapatıcı; mavi ışık korumalı.'}},
- {id:'fl-mascara',n:'Flormar Volume Up Mascara',c:'makeup',pr:null,imgs:['img/mascara-1.jpg','img/mascara-2.jpg'],d:{ar:'ماسكارا بلون أسود غني، بتعطي رموشك كثافة وانحناءة واضحة.',tr:'Zengin siyah pigmentli maskara; kirpiklere hacim ve belirgin bir kıvrım kazandırır.'}},
- {id:'fl-lipstick',n:'Flormar Lipstick',c:'makeup',pr:null,imgs:['img/lipstick.jpg'],d:{ar:'أحمر شفاه بلون نود ناعم ولمعة خفيفة، لإطلالة يومية راقية.',tr:'Günlük şık bir görünüm için hafif parlak, yumuşak nude tonlu ruj.'}},
- {id:'fl-lipliner',n:'Flormar Waterproof Lipliner 244',c:'makeup',pr:null,imgs:['img/lipliner.jpg'],d:{ar:'قلم تحديد شفاه مقاوم للماء، بيرسم الشفاه بدقة وبيثبت طول اليوم.',tr:'Dudakları net çizen, gün boyu kalıcı, suya dayanıklı dudak kalemi.'}},
- {id:'fl-loose',n:'Flormar Loose Powder',c:'makeup',pr:null,imgs:['img/loose-powder.jpg'],d:{ar:'بودرة سائبة ناعمة، بتثبت المكياج وبتخفف اللمعة لبشرة مخملية.',tr:'Makyajı sabitleyen, parlamayı azaltan ince dokulu pudra; kadifemsi bir ten.'}},
- {id:'fl-blush',n:'Flormar Baked Blush-On 040 Shimmer Pink',c:'makeup',pr:null,imgs:['img/blush.jpg'],d:{ar:'أحمر خدود مخبوز بلون وردي لامع، بيعطي خدودك إشراقة طبيعية.',tr:'Yanaklara doğal bir ışıltı veren, simli pembe fırınlanmış allık.'}},
- {id:'fl-compact',n:'Flormar Compact Powder 091',c:'makeup',pr:null,imgs:['img/compact-powder.jpg'],d:{ar:'بودرة مضغوطة عملية للشنطة، بتوحّد لون البشرة وبتعطي لمسة ناعمة.',tr:'Çantada taşınabilen pratik sıkıştırılmış pudra; ten tonunu eşitler, yumuşak bir bitiş verir.'}}
+ {id:'fl-concealer',n:'Flormar Perfect Coverage Liquid Concealer',c:'makeup',pr:5.5,sh:['20','30'],imgs:['img/concealer-1.jpg','img/concealer-2.jpg'],d:{ar:'كونسيلر سائل بتغطية عالية، بيخفي الهالات والعيوب، مع حماية من الضوء الأزرق.',tr:'Halkaları ve kusurları gizleyen yüksek kapatıcılı likit kapatıcı; mavi ışık korumalı.'}},
+ {id:'fl-mascara',n:'Flormar Volume Up Mascara',c:'makeup',pr:9.5,imgs:['img/mascara-1.jpg','img/mascara-2.jpg'],d:{ar:'ماسكارا بلون أسود غني، بتعطي رموشك كثافة وانحناءة واضحة.',tr:'Zengin siyah pigmentli maskara; kirpiklere hacim ve belirgin bir kıvrım kazandırır.'}},
+ {id:'fl-lipstick',n:'Flormar Lipstick',c:'makeup',pr:5,sh:['01','002','003','013','015','018','019'],imgs:['img/lipstick.jpg'],d:{ar:'أحمر شفاه بلون نود ناعم ولمعة خفيفة، لإطلالة يومية راقية.',tr:'Günlük şık bir görünüm için hafif parlak, yumuşak nude tonlu ruj.'}},
+ {id:'fl-lipliner',n:'Flormar Waterproof Lipliner',c:'makeup',pr:2,sh:['202','203','239','244','245','249'],imgs:['img/lipliner.jpg'],d:{ar:'قلم تحديد شفاه مقاوم للماء، بيرسم الشفاه بدقة وبيثبت طول اليوم.',tr:'Dudakları net çizen, gün boyu kalıcı, suya dayanıklı dudak kalemi.'}},
+ {id:'fl-loose',n:'Flormar Loose Powder',c:'makeup',pr:5.5,imgs:['img/loose-powder.jpg'],d:{ar:'بودرة سائبة ناعمة، بتثبت المكياج وبتخفف اللمعة لبشرة مخملية.',tr:'Makyajı sabitleyen, parlamayı azaltan ince dokulu pudra; kadifemsi bir ten.'}},
+ {id:'fl-blush',n:'Flormar Baked Blush-On 040 Shimmer Pink',c:'makeup',pr:5,imgs:['img/blush.jpg'],d:{ar:'أحمر خدود مخبوز بلون وردي لامع، بيعطي خدودك إشراقة طبيعية.',tr:'Yanaklara doğal bir ışıltı veren, simli pembe fırınlanmış allık.'}},
+ {id:'fl-compact',n:'Flormar Compact Powder',c:'makeup',pr:4.5,sh:['89','90','91','95','97','98'],imgs:['img/compact-powder.jpg'],d:{ar:'بودرة مضغوطة عملية للشنطة، بتوحّد لون البشرة وبتعطي لمسة ناعمة.',tr:'Çantada taşınabilen pratik sıkıştırılmış pudra; ten tonunu eşitler, yumuşak bir bitiş verir.'}}
 ];
 const cats=['all','perf','makeup','skin'];
 const CITIES=[['إربد','İrbid'],['عمّان','Amman'],['الزرقاء','Zerka'],['المفرق','Mafrak'],['عجلون','Aclun'],['جرش','Ceraş'],['البلقاء (السلط)','Belka (Salt)'],['مادبا','Medeba'],['الكرك','Kerek'],['الطفيلة','Tafile'],['معان','Maan'],['العقبة','Akabe']];
@@ -372,15 +395,17 @@ document.querySelectorAll('[data-ta]').forEach(el=>{const [a,k]=el.dataset.ta.sp
 const t=k=>D[lang][k];
 let RATE=68;
 try{const c=JSON.parse(localStorage.getItem('ruzliaRate')||'null');if(c&&c.r>0)RATE=c.r}catch(e){}
-const jdTxt=v=>(Number.isInteger(v)?v:v.toFixed(2))+' JD';
-const money=v=>lang==='tr'?Math.round(v*RATE).toLocaleString('tr-TR')+' ₺':(Number.isInteger(v)?v:v.toFixed(2))+' د.أ';
+const num=v=>String(Math.round(v*100)/100);
+const jdTxt=v=>num(v)+' JD';
+const money=v=>lang==='tr'?Math.round(v*RATE).toLocaleString('tr-TR')+' ₺':num(v)+' د.أ';
 function loadRate(){
   try{const c=JSON.parse(localStorage.getItem('ruzliaRate')||'null');if(c&&Date.now()-c.at<6*3600e3)return}catch(e){}
   fetch('https://open.er-api.com/v6/latest/JOD').then(r=>r.json()).then(j=>{const r=j&&j.rates&&j.rates.TRY;if(r>0){RATE=r;try{localStorage.setItem('ruzliaRate',JSON.stringify({r,at:Date.now()}))}catch(e){}if(lang==='tr'){grid();renderCart()}}}).catch(()=>{});
 }
 try{cart=JSON.parse(localStorage.getItem('ruzliaCart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ruzliaCart',JSON.stringify(cart))}catch(e){}};
-const live=()=>Object.keys(cart).filter(id=>{const p=P.find(p=>p.id===id);return p&&p.pr!=null&&cart[id]>0});
+const pk=k=>{const [id,sh]=k.split('|');return {p:P.find(x=>x.id===id),sh}};
+const live=()=>Object.keys(cart).filter(k=>{const {p,sh}=pk(k);return p&&p.pr!=null&&cart[k]>0&&(!p.sh||p.sh.includes(sh))});
 
 function setLang(l){
   lang=l==='tr'?'tr':'ar';
@@ -400,14 +425,15 @@ function grid(){
   $('grid').innerHTML=list.map(p=>{
     const g=p.imgs.length>1?`<div class="gal"><div class="gs">${p.imgs.map((u,i)=>`<img src="${u}" alt="${esc(p.n)} ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${p.imgs.map((u,i)=>`<button type="button" class="dot" data-gi="${i}" aria-label="${esc(t('photo'))} ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>`:`<img src="${p.imgs[0]}" alt="${esc(p.n)}" loading="lazy">`;
     const buy=p.pr==null?`<span class="price soon">${esc(t('soon'))}</span><a class="add ask" href="https://wa.me/${WA}?text=${encodeURIComponent((lang==='tr'?'Merhaba, fiyatı nedir: ':'مرحبا، بدي أعرف سعر: ')+p.n)}">${esc(t('ask'))}</a>`:`<span class="price">${money(p.pr)}</span><button class="add" data-add="${p.id}">${esc(t('add'))}</button>`;
-    return `<article class="card"><div class="ph">${g}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p>${esc(p.d[lang])}</p><div class="row">${buy}</div></div></article>`}).join('');
+    const shSel=p.sh&&p.pr!=null?`<label class="shsel"><span class="sr">${esc(t('shade'))}</span><select id="sh-${p.id}"><option value="">${esc(t('pickShade'))}</option>${p.sh.map(x=>`<option value="${esc(x)}">${esc(t('shade'))} ${esc(x)}</option>`).join('')}</select></label>`:'';
+    return `<article class="card"><div class="ph" data-zoom="${p.id}">${g}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p>${esc(p.d[lang])}</p>${shSel}<div class="row">${buy}</div></div></article>`}).join('');
   document.querySelectorAll('.gs').forEach(gs=>gs.addEventListener('scroll',()=>{const i=Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth);gs.nextElementSibling.querySelectorAll('.dot').forEach((d,j)=>d.toggleAttribute('aria-current',j===i))},{passive:true}));
 }
 function renderCart(){
   const ids=live();
-  const cnt=ids.reduce((s,id)=>s+cart[id],0),tot=ids.reduce((s,id)=>s+P.find(p=>p.id===id).pr*cart[id],0);
+  const cnt=ids.reduce((s,k)=>s+cart[k],0),tot=ids.reduce((s,k)=>s+pk(k).p.pr*cart[k],0);
   $('badge').textContent=cnt||'';
-  $('items').innerHTML=ids.length?'<div class="items">'+ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="item"><img src="${p.imgs[0]}" alt=""><div><h4 dir="ltr" style="text-align:start">${esc(p.n)}</h4><div class="qrow"><div class="qty"><button type="button" data-q="${id}" data-d="1" aria-label="${esc(t('inc'))}">+</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="-1" aria-label="${esc(t('dec'))}">−</button></div><button type="button" class="rm" data-rm="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t('rm'))}</button></div></div><div class="pchip">${money(p.pr*cart[id])}</div></div>`}).join('')+'</div>':`<p class="empty">${esc(t('empty'))}</p>`;
+  $('items').innerHTML=ids.length?'<div class="items">'+ids.map(id=>{const {p,sh}=pk(id);return `<div class="item"><img src="${p.imgs[0]}" alt=""><div><h4 dir="ltr" style="text-align:start">${esc(p.n)}</h4>${sh?`<span class="shd">${esc(t('shade'))}: ${esc(sh)}</span>`:''}<div class="qrow"><div class="qty"><button type="button" data-q="${id}" data-d="1" aria-label="${esc(t('inc'))}">+</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="-1" aria-label="${esc(t('dec'))}">−</button></div><button type="button" class="rm" data-rm="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t('rm'))}</button></div></div><div class="pchip">${money(p.pr*cart[id])}</div></div>`}).join('')+'</div>':`<p class="empty">${esc(t('empty'))}</p>`;
   $('total').textContent=money(tot)+(lang==='tr'&&tot?' ('+jdTxt(tot)+')':'');
   $('fx').textContent=t('fx');$('fx').hidden=!t('fx');
   $('cbar').classList.toggle('show',cnt>0);
@@ -424,10 +450,20 @@ document.addEventListener('click',e=>{
   if(b.dataset.gi!=null){const gs=b.closest('.gal').querySelector('.gs');const w=gs.clientWidth*Number(b.dataset.gi);gs.scrollTo({left:document.documentElement.dir==='rtl'?-w:w,behavior:'smooth'})}
   else if(b.dataset.c){cat=b.dataset.c;chips();grid()}
   else if(b.dataset.go){cat=b.dataset.go;chips();grid()}
-  else if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;save();renderCart();toast(t('added'));for(const el of [$('cartBtn'),$('cbar')]){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
+  else if(b.dataset.add){const p=P.find(x=>x.id===b.dataset.add);let key=p.id;if(p.sh){const sel=document.getElementById('sh-'+p.id);if(!sel.value){sel.classList.add('need');sel.focus();toast(t('pickShade'));return}sel.classList.remove('need');key=p.id+'|'+sel.value}cart[key]=(cart[key]||0)+1;save();renderCart();toast(t('added'));for(const el of [$('cartBtn'),$('cbar')]){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
   else if(b.dataset.q){const id=b.dataset.q;cart[id]=Math.max(1,cart[id]+Number(b.dataset.d));save();renderCart()}
   else if(b.dataset.rm){delete cart[b.dataset.rm];save();renderCart()}
 });
+let lbP=null,lbI=0;
+function lbShow(){const im=$('lbImg');im.src=lbP.imgs[lbI];im.alt=lbP.n;$('lbCap').textContent=lbP.n;const m=lbP.imgs.length>1;$('lbPrev').hidden=$('lbNext').hidden=!m;$('lbCount').textContent=m?(lbI+1)+' / '+lbP.imgs.length:''}
+function lbOpen(id,i){lbP=P.find(x=>x.id===id);lbI=i||0;lbShow();$('lb').hidden=false;document.body.style.overflow='hidden';$('lbClose').focus()}
+function lbClose(){$('lb').hidden=true;document.body.style.overflow=''}
+const lbStep=d=>{lbI=(lbI+d+lbP.imgs.length)%lbP.imgs.length;lbShow()};
+document.addEventListener('click',e=>{const ph=e.target.closest('.ph');if(!ph||e.target.closest('.dot'))return;const gs=ph.querySelector('.gs');const i=gs?Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth):0;lbOpen(ph.dataset.zoom,i)});
+$('lbClose').onclick=lbClose;$('lbPrev').onclick=()=>lbStep(-1);$('lbNext').onclick=()=>lbStep(1);
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+let lbX=null;$('lb').addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(lbX==null||!lbP||lbP.imgs.length<2)return;const dx=e.changedTouches[0].clientX-lbX;if(Math.abs(dx)>40)lbStep(dx<0?1:-1);lbX=null});
+document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(1);if(e.key==='ArrowRight')lbStep(-1)});
 $('langBtn').onclick=()=>setLang(lang==='tr'?'ar':'tr');
 $('cartBtn').onclick=()=>openCart(true);
 $('cbar').onclick=()=>openCart(true);
@@ -442,8 +478,8 @@ $('form').addEventListener('submit',e=>{
   const dg=phone.replace(/\D/g,'');if(dg.length<9||dg.length>13){$('err').textContent=t('errPhone');return}
   $('err').textContent='';
   let total=0;
-  const lines=live().map(id=>{const p=P.find(x=>x.id===id);total+=p.pr*cart[id];return `• ${p.n} × ${cart[id]} = ${p.pr*cart[id]} د.أ`});
-  const msg=['طلب جديد من موقع روزليا'+(lang==='tr'?' (الزبونة اختارت اللغة التركية)':''),'',...lines,'',`الإجمالي: ${total} د.أ`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
+  const lines=live().map(k=>{const {p,sh}=pk(k);total+=p.pr*cart[k];return `• ${p.n}${sh?' (درجة '+sh+')':''} × ${cart[k]} = ${num(p.pr*cart[k])} د.أ`});
+  const msg=['طلب جديد من موقع روزليا'+(lang==='tr'?' (الزبونة اختارت اللغة التركية)':''),'',...lines,'',`الإجمالي: ${num(total)} د.أ`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
   window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 });
 
