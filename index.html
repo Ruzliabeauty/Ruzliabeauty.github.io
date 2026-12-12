@@ -379,6 +379,9 @@ const P=[
  {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'skin',pr:5,imgs:['img/micellar.jpg'],d:{ar:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.',tr:'Makyajı temizler, cildi durulama gerektirmeden nazikçe arındırır; hassas ciltlere bile uygundur.'}},
  {id:'fixing',n:'Golden Rose Makeup Fixing Spray',c:'makeup',pr:5,sh:['عادي','مات'],pick:'pickType',imgs:['img/fixing.jpg'],d:{ar:'بخاخ تثبيت يطيل ثبات المكياج ويحافظ على مظهره المنعش طول اليوم. متوفر بنوعين: عادي ومات.',tr:'Makyajın kalıcılığını uzatan, gün boyu taze görünümünü koruyan sabitleyici sprey. Normal ve mat olmak üzere iki çeşidi var.'}},
  {id:'gabrini-fixing',n:'Gabrini Make-Up Fixing Spray 150 ml',c:'makeup',pr:3.5,imgs:['img/gabrini-fixing.jpg'],d:{ar:'بخاخ تثبيت بدون غاز، بيثبت مكياجك وبيحافظ عليه مرتب طول اليوم.',tr:'Gazsız makyaj sabitleme spreyi; makyajını gün boyu kusursuz ve kalıcı tutar.'}},
+ {id:'lash-princess',n:'Essence Lash Princess Mascara',c:'makeup',pr:null,sh:['False Lash Effect','False Lash Effect Waterproof','Curl & Volume','Sculpted Volume'],pick:'pickType',vimg:{'False Lash Effect':0,'False Lash Effect Waterproof':1,'Curl & Volume':2,'Sculpted Volume':3},imgs:['img/lp-false.jpg','img/lp-waterproof.jpg','img/lp-curl.jpg','img/lp-sculpted.jpg','img/lp-before-after.jpg'],d:{ar:'ماسكارا Lash Princess الشهيرة من إيسنس، بتعطي رموشك طول وكثافة بمظهر الرموش الصناعية. متوفرة بأربع أنواع.',tr:'Essence’in ünlü Lash Princess maskarası; kirpiklere takma kirpik etkisi veren uzunluk ve hacim. Dört çeşidi var.'}},
+ {id:'false-lashes',n:'Essence The False Lashes Mascara Extreme Volume & Curl',c:'makeup',pr:null,imgs:['img/false-lashes.jpg'],d:{ar:'ماسكارا بكثافة وانحناءة قوية، لإطلالة رموش صناعية بدون تركيب.',tr:'Takma kirpik takmadan ekstra hacim ve kıvrım veren maskara.'}},
+ {id:'ilove-volume',n:'Essence I Love Extreme Volume Mascara',c:'makeup',pr:null,imgs:['img/ilove-volume.jpg'],d:{ar:'ماسكارا بحجم مضاعف ولون أسود عميق، لرموش جريئة ولافتة.',tr:'Derin siyah renk ve yoğun hacimle cesur, dikkat çekici kirpikler.'}},
  {id:'fl-concealer',n:'Flormar Perfect Coverage Liquid Concealer',c:'makeup',pr:5.5,sh:['20','30'],imgs:['img/concealer-1.jpg','img/concealer-2.jpg'],d:{ar:'كونسيلر سائل بتغطية عالية، بيخفي الهالات والعيوب، مع حماية من الضوء الأزرق.',tr:'Halkaları ve kusurları gizleyen yüksek kapatıcılı likit kapatıcı; mavi ışık korumalı.'}},
  {id:'fl-mascara',n:'Flormar Volume Up Mascara',c:'makeup',pr:9.5,imgs:['img/mascara-1.jpg','img/mascara-2.jpg'],d:{ar:'ماسكارا بلون أسود غني، بتعطي رموشك كثافة وانحناءة واضحة.',tr:'Zengin siyah pigmentli maskara; kirpiklere hacim ve belirgin bir kıvrım kazandırır.'}},
  {id:'fl-lipstick',n:'Flormar Lipstick',c:'makeup',pr:5,sh:['01','002','003','013','015','018','019'],imgs:['img/lipstick.jpg'],d:{ar:'أحمر شفاه بلون نود ناعم ولمعة خفيفة، لإطلالة يومية راقية.',tr:'Günlük şık bir görünüm için hafif parlak, yumuşak nude tonlu ruj.'}},
@@ -388,7 +391,7 @@ const P=[
  {id:'fl-compact',n:'Flormar Compact Powder',c:'makeup',pr:4.5,sh:['89','90','91','95','97','98'],imgs:['img/compact-powder.jpg'],d:{ar:'بودرة مضغوطة عملية للشنطة، بتوحّد لون البشرة وبتعطي لمسة ناعمة.',tr:'Çantada taşınabilen pratik sıkıştırılmış pudra; ten tonunu eşitler, yumuşak bir bitiş verir.'}}
 ];
 const cats=['all','perf','makeup','skin'];
-const V='?v=5';
+const V='?v=6';
 P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
 const CITIES=[['إربد','İrbid'],['عمّان','Amman'],['الزرقاء','Zerka'],['المفرق','Mafrak'],['عجلون','Aclun'],['جرش','Ceraş'],['البلقاء (السلط)','Belka (Salt)'],['مادبا','Medeba'],['الكرك','Kerek'],['الطفيلة','Tafile'],['معان','Maan'],['العقبة','Akabe']];
 function cities(){const sel=$('fc'),v=sel.value;sel.innerHTML=`<option value="">${esc(t('pickCity'))}</option>`+CITIES.map(c=>`<option value="${esc(c[0])}">${esc(lang==='tr'?c[1]:c[0])}</option>`).join('');sel.value=v}
@@ -411,7 +414,7 @@ function loadRate(){
 try{cart=JSON.parse(localStorage.getItem('ruzliaCart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ruzliaCart',JSON.stringify(cart))}catch(e){}};
 const SHW={'شفاف':'Şeffaf','مات':'Mat (Matte)','عادي':'Normal'};
-const shLabel=x=>SHW[x]?(lang==='tr'?SHW[x]:(x==='مات'?'مات (Matte)':x)):t('shade')+' '+x;
+const shLabel=x=>SHW[x]?(lang==='tr'?SHW[x]:(x==='مات'?'مات (Matte)':x)):(/^\d+$/.test(x)?t('shade')+' '+x:x);
 const pk=k=>{const [id,sh]=k.split('|');return {p:P.find(x=>x.id===id),sh}};
 const live=()=>Object.keys(cart).filter(k=>{const {p,sh}=pk(k);return p&&p.pr!=null&&cart[k]>0&&(!p.sh||p.sh.includes(sh))});
 
@@ -433,7 +436,7 @@ function grid(){
   $('grid').innerHTML=list.map(p=>{
     const g=p.imgs.length>1?`<div class="gal"><div class="gs">${p.imgs.map((u,i)=>`<img src="${u}" alt="${esc(p.n)} ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${p.imgs.map((u,i)=>`<button type="button" class="dot" data-gi="${i}" aria-label="${esc(t('photo'))} ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>`:`<img src="${p.imgs[0]}" alt="${esc(p.n)}" loading="lazy">`;
     const buy=p.pr==null?`<span class="price soon">${esc(t('soon'))}</span><a class="add ask" href="https://wa.me/${WA}?text=${encodeURIComponent((lang==='tr'?'Merhaba, fiyatı nedir: ':'مرحبا، بدي أعرف سعر: ')+p.n)}">${esc(t('ask'))}</a>`:`<span class="price">${money(p.pr)}</span><button class="add" data-add="${p.id}">${esc(t('add'))}</button>`;
-    const shSel=p.sh&&p.pr!=null?`<label class="shsel"><span class="sr">${esc(t('shade'))}</span><select id="sh-${p.id}"><option value="">${esc(t(p.pick||'pickShade'))}</option>${p.sh.map(x=>`<option value="${esc(x)}"${p.rec&&p.rec.v===x?' selected':''}>${esc(shLabel(x))}${p.rec&&p.rec.v===x?(p.rec.k==='trendTxt'?' ✨':' ♡'):''}</option>`).join('')}</select></label>${p.rec?`<p class="recn">${p.rec.k==='trendTxt'?'✨':'♡'} ${esc(t(p.rec.k==='trendTxt'?'trendNote':'recNote'))} <b>${esc(p.rec.v)}</b></p>`:''}`:'';
+    const shSel=p.sh?`<label class="shsel"><span class="sr">${esc(t('shade'))}</span><select id="sh-${p.id}"><option value="">${esc(t(p.pick||'pickShade'))}</option>${p.sh.map(x=>`<option value="${esc(x)}"${p.rec&&p.rec.v===x?' selected':''}>${esc(shLabel(x))}${p.rec&&p.rec.v===x?(p.rec.k==='trendTxt'?' ✨':' ♡'):''}</option>`).join('')}</select></label>${p.rec?`<p class="recn">${p.rec.k==='trendTxt'?'✨':'♡'} ${esc(t(p.rec.k==='trendTxt'?'trendNote':'recNote'))} <b>${esc(p.rec.v)}</b></p>`:''}`:'';
     return `<article class="card"><div class="ph" data-zoom="${p.id}">${g}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p>${esc(p.d[lang])}</p>${shSel}<div class="row">${buy}</div></div></article>`}).join('');
   document.querySelectorAll('.gs').forEach(gs=>gs.addEventListener('scroll',()=>{const i=Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth);gs.nextElementSibling.querySelectorAll('.dot').forEach((d,j)=>d.toggleAttribute('aria-current',j===i))},{passive:true}));
 }
@@ -472,6 +475,7 @@ $('lbClose').onclick=lbClose;$('lbPrev').onclick=()=>lbStep(-1);$('lbNext').oncl
 $('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
 let lbX=null;$('lb').addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(lbX==null||!lbP||lbP.imgs.length<2)return;const dx=e.changedTouches[0].clientX-lbX;if(Math.abs(dx)>40)lbStep(dx<0?1:-1);lbX=null});
 document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(1);if(e.key==='ArrowRight')lbStep(-1)});
+document.addEventListener('change',e=>{const sel=e.target.closest('.shsel select');if(!sel)return;const p=P.find(x=>'sh-'+x.id===sel.id);if(!p||!p.vimg||!(sel.value in p.vimg))return;const gs=sel.closest('.card').querySelector('.gs');if(!gs)return;const w=gs.clientWidth*p.vimg[sel.value];gs.scrollTo({left:document.documentElement.dir==='rtl'?-w:w,behavior:'smooth'})});
 $('langBtn').onclick=()=>setLang(lang==='tr'?'ar':'tr');
 $('cartBtn').onclick=()=>openCart(true);
 $('cbar').onclick=()=>openCart(true);
@@ -486,7 +490,7 @@ $('form').addEventListener('submit',e=>{
   const dg=phone.replace(/\D/g,'');if(dg.length<9||dg.length>13){$('err').textContent=t('errPhone');return}
   $('err').textContent='';
   let total=0;
-  const lines=live().map(k=>{const {p,sh}=pk(k);total+=p.pr*cart[k];return `• ${p.n}${sh?' ('+(SHW[sh]?sh:'درجة '+sh)+')':''} × ${cart[k]} = ${num(p.pr*cart[k])} د.أ`});
+  const lines=live().map(k=>{const {p,sh}=pk(k);total+=p.pr*cart[k];return `• ${p.n}${sh?' ('+(/^\d+$/.test(sh)?'درجة '+sh:sh)+')':''} × ${cart[k]} = ${num(p.pr*cart[k])} د.أ`});
   const msg=['طلب جديد من موقع روزليا'+(lang==='tr'?' (الزبونة اختارت اللغة التركية)':''),'',...lines,'',`الإجمالي: ${num(total)} د.أ`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
   window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 });
