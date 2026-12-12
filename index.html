@@ -110,7 +110,8 @@ nav a:hover{color:var(--rose)}
 .price{font-weight:800;font-size:20px;white-space:nowrap;color:var(--gold)}
 .add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;white-space:nowrap}
 .about{background:var(--pink);padding:clamp(40px,6vw,72px) 0;text-align:center}
-.about img{width:150px;height:auto;margin-bottom:12px}
+.about .aboutLogo{width:min(260px,62%);height:auto;margin-bottom:14px;filter:drop-shadow(0 8px 20px rgba(176,106,118,.15))}
+.about .kick{margin:0 0 6px;color:var(--rg)}
 .about h2{font:800 clamp(24px,3.5vw,34px)/1.2 var(--f);margin:0 0 10px}
 .about p{color:var(--mute);max-width:36em;margin:0 auto 22px}
 footer{border-top:1px solid var(--line);padding:40px 0 24px;color:var(--mute);background:#fff}
@@ -248,9 +249,10 @@ form .wa{margin-top:6px}
 </section>
 
 <section class="about" id="about"><div class="wrap">
-  <img src="img/emblem.webp" alt="">
+  <img class="aboutLogo" src="img/logo.webp" alt="Ruzlia Beauty" width="686" height="726" loading="lazy">
+  <p class="kick" data-t="aboutK">بيتك الحلو إله عنوان ♡</p>
   <h2 data-t="aboutH">زورينا في إربد</h2>
-  <p data-t="aboutP">روزليا محل مكياج وعناية في قلب إربد، شارع الملك طلال. بتلاقي عنا ماركات أصلية بأسعار حلوة، وإذا ما بتقدري تيجي، منوصلك لباب البيت بكل المحافظات.</p>
+  <p data-t="aboutP">من قلب إربد، شارع الملك طلال، بنستناكِ تكتشفي عالم من المكياج والعطور والعناية. ماركات أصلية، أسعار بتفرّحك، وكل تفاصيل الدلال بمكان واحد.</p>
   <div class="cta" style="justify-content:center"><a class="btn ghost" href="https://www.instagram.com/rozlia.beauty/" data-t="follow">تابعينا على إنستغرام</a></div>
 </div></section>
 </main>
@@ -315,7 +317,7 @@ const TR={
  gH:'Ürünlerimiz %100 Garantili',gSub:'Orijinal değil mi? Paranı hemen iade ediyoruz!',gBtn:'Güvenle Alışveriş Yap',
  shopH:'Ürünlerimizi Keşfet',
  aboutH:'İrbid’de Bizi Ziyaret Et',
- aboutP:'Ruzlia, İrbid’in kalbinde, Kral Talal Caddesi’nde bir makyaj ve bakım mağazası. Uygun fiyatlı orijinal markalar bulabilirsin; gelemiyorsan Ürdün’ün her yerine kapına kadar teslim ediyoruz.',
+ aboutK:'Güzel evinin bir adresi var ♡',aboutP:'İrbid’in kalbinde, Kral Talal Caddesi’nde seni makyaj, parfüm ve bakım dünyasını keşfetmeye bekliyoruz. Orijinal markalar, yüzünü güldüren fiyatlar ve şımartılmanın tüm detayları tek bir yerde.',
  follow:'Instagram’da Takip Et',
  ftTag:'Güzellik ve bakım adresin. Uygun fiyatlı orijinal ürünler.',ftAddrH:'Adres',ftAddr:'İrbid, Kral Talal Caddesi',ftPhone:'Telefon:',ftContact:'Bize Ulaş',ftWa:'WhatsApp:',ftIg:'Instagram:',
  copy:'© 2026 Ruzlia Beauty. Tüm hakları saklıdır.',
