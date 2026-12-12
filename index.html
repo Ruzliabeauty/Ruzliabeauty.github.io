@@ -11,12 +11,14 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@400;500;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--bg2:#fff7fa;--pink:#fbe7f0;--line:#f2d6e1;--ink:#9a5262;--mute:#ad7883;--rose:#b76e79;--rg:#b76e79;--gold:#b8862b;--wa:linear-gradient(135deg,#e6b3a8,#c98a8f 50%,#b06a76);--grad:linear-gradient(135deg,#e6b3a8,#c98a8f 50%,#b06a76)}
+:root{--f:Tajawal,Tahoma,sans-serif;color-scheme:light;--bg:#fff;--bg2:#fff7fa;--pink:#fbe7f0;--line:#f2d6e1;--ink:#9a5262;--mute:#ad7883;--rose:#b76e79;--rg:#b76e79;--gold:#b8862b;--wa:linear-gradient(135deg,#e6b3a8,#c98a8f 50%,#b06a76);--grad:linear-gradient(135deg,#e6b3a8,#c98a8f 50%,#b06a76)}
+html[lang=tr]{--f:Montserrat,Arial,sans-serif}
+html[lang=tr] .hero h1{font-size:clamp(30px,4.4vw,50px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
@@ -26,13 +28,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .mq span{padding-inline:28px}
 .top:hover .mq{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes mqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir=ltr] .mq{animation-name:mqL}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:46px;width:auto}
 .brand span{display:flex;flex-direction:column;line-height:1;direction:ltr}
 .brand b{font:400 24px Marcellus,serif;color:var(--gold);letter-spacing:.12em}
-.brand i{font:500 10px Tajawal,sans-serif;font-style:normal;letter-spacing:.42em;color:var(--gold);opacity:.85;margin-top:4px}
+.brand i{font:500 10px var(--f);font-style:normal;letter-spacing:.42em;color:var(--gold);opacity:.85;margin-top:4px}
 nav{display:flex;gap:24px}
 nav a{text-decoration:none;color:var(--mute);font-weight:500}
 nav a:hover{color:var(--rose)}
@@ -41,6 +45,8 @@ nav a:hover{color:var(--rose)}
 .ic svg{width:20px;height:20px}
 .badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 .badge:empty{display:none}
+.lang{height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--rg);font:800 14px var(--f);display:grid;place-items:center}
+.lang:hover{border-color:var(--rg)}
 .cartBtn{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 22px rgba(176,106,118,.35)}
 .cartBtn svg{width:22px;height:22px}
 .cartBtn .badge{position:static;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--rg);font-size:13px;display:grid;place-items:center;padding:0 6px}
@@ -48,7 +54,7 @@ nav a:hover{color:var(--rose)}
 .cartBtn .badge:empty::before{content:"0"}
 .bump{animation:bump .6s ease}
 @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.95)}100%{transform:scale(1)}}
-.cbar{position:fixed;bottom:18px;right:18px;z-index:16;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 14px;border-radius:999px;border:0;background:var(--grad);color:#fff;font:700 14px Tajawal,sans-serif;box-shadow:0 8px 20px rgba(176,106,118,.35);transform:translateY(140%);transition:transform .35s}
+.cbar{position:fixed;bottom:18px;right:18px;z-index:16;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 14px;border-radius:999px;border:0;background:var(--grad);color:#fff;font:700 14px var(--f);box-shadow:0 8px 20px rgba(176,106,118,.35);transform:translateY(140%);transition:transform .35s}
 .cbar.show{transform:none}
 .cbar svg{width:18px;height:18px}
 .cbar b{background:#fff;color:var(--rg);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
@@ -57,7 +63,7 @@ nav a:hover{color:var(--rose)}
 .hero{position:relative;overflow:hidden;background:radial-gradient(55% 75% at 28% 45%,#fff 0,#fff 30%,transparent 70%),linear-gradient(160deg,#fbe7f0,#fff7fa 55%,#f6dde8)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(36px,6vw,88px)}
 .kick{color:var(--rose);font-weight:700;margin:0 0 10px}
-.hero h1{font:800 clamp(34px,5vw,56px)/1.15 Tajawal,sans-serif;margin:0 0 16px;text-wrap:balance}
+.hero h1{font:800 clamp(34px,5vw,56px)/1.15 var(--f);margin:0 0 16px;text-wrap:balance}
 .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -80,14 +86,14 @@ nav a:hover{color:var(--rose)}
 .guar::before{content:"";position:absolute;inset:-40% auto auto -10%;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.12)}
 .gg{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,5vw,56px)}
 .seal{width:clamp(120px,16vw,170px);height:auto;filter:drop-shadow(0 8px 18px rgba(120,60,70,.25))}
-.guar h2{font:800 clamp(30px,4.6vw,50px)/1.15 Tajawal,sans-serif;margin:0 0 8px;text-wrap:balance}
+.guar h2{font:800 clamp(30px,4.6vw,50px)/1.15 var(--f);margin:0 0 8px;text-wrap:balance}
 .guar .sub{font-size:clamp(20px,2.6vw,28px);font-weight:800;margin:0 0 12px;color:#fff6f8}
 .guar p{margin:0;font-size:17px;max-width:38em;color:#fff}
 .guar .btn{margin-top:20px;background:#fff;color:var(--rg);box-shadow:none}
 @media(max-width:600px){.gg{grid-template-columns:1fr;text-align:center;justify-items:center}}
 .shop{padding-block:clamp(40px,6vw,80px)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.shop h2{font:800 clamp(28px,4vw,40px)/1.1 Tajawal,sans-serif;margin:0}
+.shop h2{font:800 clamp(28px,4vw,40px)/1.1 var(--f);margin:0}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
 .chip[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent;font-weight:800}
@@ -105,7 +111,7 @@ nav a:hover{color:var(--rose)}
 .add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;white-space:nowrap}
 .about{background:var(--pink);padding:clamp(40px,6vw,72px) 0;text-align:center}
 .about img{width:150px;height:auto;margin-bottom:12px}
-.about h2{font:800 clamp(24px,3.5vw,34px)/1.2 Tajawal,sans-serif;margin:0 0 10px}
+.about h2{font:800 clamp(24px,3.5vw,34px)/1.2 var(--f);margin:0 0 10px}
 .about p{color:var(--mute);max-width:36em;margin:0 auto 22px}
 footer{border-top:1px solid var(--line);padding:40px 0 24px;color:var(--mute);background:#fff}
 .ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -132,7 +138,7 @@ footer a:hover{color:var(--rose)}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 form{display:grid;gap:12px;margin-top:18px}
 label{display:grid;gap:4px;font-size:14px;font-weight:500}
-input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input,textarea{font:16px var(--f);padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding-top:12px;border-top:1px solid var(--line)}
 .total span:last-child{color:var(--gold)}
@@ -148,34 +154,35 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 </style>
 </head>
 <body>
-<div class="top" role="marquee" aria-label="يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️"><div class="mq" aria-hidden="true"><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span></div></div>
+<div class="top" role="marquee" data-ta="aria-label|mq"><div class="mq" aria-hidden="true"><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span data-t="mq">يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span></div></div>
 <header><div class="wrap hd">
   <a class="brand" href="#" aria-label="روزليا Ruzlia Beauty"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a>
-  <nav aria-label="الأقسام">
-    <a href="#shop" data-go="عطور">العطور</a><a href="#shop" data-go="مكياج">المكياج</a><a href="#shop" data-go="عناية بالبشرة">العناية بالبشرة</a><a href="#about">من نحن</a>
+  <nav data-ta="aria-label|navAria" aria-label="الأقسام">
+    <a href="#shop" data-go="perf" data-t="navPerf">العطور</a><a href="#shop" data-go="makeup" data-t="navMakeup">المكياج</a><a href="#shop" data-go="skin" data-t="navSkin">العناية بالبشرة</a><a href="#about" data-t="navAbout">من نحن</a>
   </nav>
   <div class="icons">
+    <button class="lang" id="langBtn" type="button" aria-label="Türkçe">TR</button>
     <a class="ic" href="https://www.instagram.com/rozlia.beauty/" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-    <button class="cartBtn" id="cartBtn" aria-label="سلة المشتريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl">السلة</span><span class="badge" id="badge"></span></button>
+    <button class="cartBtn" id="cartBtn" data-ta="aria-label|cartAria" aria-label="سلة المشتريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl" data-t="cartLbl">السلة</span><span class="badge" id="badge"></span></button>
   </div>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap hgrid">
   <div>
-    <p class="kick">روزليا للمكياج والعناية</p>
-    <h1>جمالك يستاهل <em>لمسة فخامة</em></h1>
-    <p>مستحضرات تجميل وعناية بالبشرة وعطور من ماركات وبراندات عالمية، أصلية 100% ومختارة بعناية لتليق فيكِ. اطلبي وانتِ مرتاحة ببيتك، وطلبك بيوصلك لحد الباب.</p>
-    <div class="cta"><a class="btn" href="#shop">تسوقي الآن</a><a class="btn ghost" href="https://wa.me/962781394564">اسألينا على واتساب</a></div>
+    <p class="kick" data-t="kick">روزليا للمكياج والعناية</p>
+    <h1 data-t="h1">جمالك يستاهل <em>لمسة فخامة</em></h1>
+    <p data-t="heroP">مستحضرات تجميل وعناية بالبشرة وعطور من ماركات وبراندات عالمية، أصلية 100% ومختارة بعناية لتليق فيكِ. اطلبي وانتِ مرتاحة ببيتك، وطلبك بيوصلك لحد الباب.</p>
+    <div class="cta"><a class="btn" href="#shop" data-t="shopNow">تسوقي الآن</a><a class="btn ghost" href="https://wa.me/962781394564" data-t="askWa">اسألينا على واتساب</a></div>
   </div>
   <div class="logoBig"><img src="img/logo.webp" alt="شعار روزليا Ruzlia Beauty" width="686" height="726"></div>
 </div></section>
 
 <section class="feats" aria-label="ليش روزليا"><div class="wrap"><ul class="feat">
-  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>أصالة مضمونة 100%</h3><p>مش أصلي؟ بنرجّعلك فلوسك فوراً!</p></div></li>
-  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><div><h3>ماركات ومنتجات أصلية</h3><p>اختيارات أصلية بعناية.</p></div></li>
-  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><h3>توصيل لكل الأردن خلال 24 ساعة</h3><p>طلبك لحد باب بيتك.</p></div></li>
-  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/><path d="M20 12h-4a1.5 1.5 0 0 0 0 3h4z"/></svg></span><div><h3>الدفع عند الاستلام</h3><p>اطلبي وادفعي عند وصول طلبك.</p></div></li>
+  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 data-t="f1h">أصالة مضمونة 100%</h3><p data-t="f1p">مش أصلي؟ بنرجّعلك فلوسك فوراً!</p></div></li>
+  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><div><h3 data-t="f2h">ماركات ومنتجات أصلية</h3><p data-t="f2p">اختيارات أصلية بعناية.</p></div></li>
+  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><h3 data-t="f3h">توصيل لكل الأردن خلال 24 ساعة</h3><p data-t="f3p">طلبك لحد باب بيتك.</p></div></li>
+  <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/><path d="M20 12h-4a1.5 1.5 0 0 0 0 3h4z"/></svg></span><div><h3 data-t="f4h">الدفع عند الاستلام</h3><p data-t="f4p">اطلبي وادفعي عند وصول طلبك.</p></div></li>
 </ul></div></section>
 
 
@@ -184,56 +191,56 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
     <circle cx="100" cy="100" r="94" fill="#fff"/>
     <circle cx="100" cy="100" r="82" fill="none" stroke="#e2b9bd" stroke-width="2" stroke-dasharray="3 5"/>
     <circle cx="100" cy="100" r="72" fill="#fbe7f0"/>
-    <text x="100" y="72" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="17" font-weight="700" fill="#b8862b">ضمان</text>
-    <text x="100" y="114" text-anchor="middle" direction="ltr" font-family="Tajawal,sans-serif" font-size="38" font-weight="800" fill="#b06a76">100%</text>
-    <text x="100" y="148" text-anchor="middle" font-family="Tajawal,sans-serif" font-size="24" font-weight="800" fill="#b06a76">أصلي</text>
+    <text x="100" y="72" text-anchor="middle" style="font-family:var(--f)" font-size="17" font-weight="700" fill="#b8862b" data-t="sealTop">ضمان</text>
+    <text x="100" y="114" text-anchor="middle" direction="ltr" style="font-family:var(--f)" font-size="38" font-weight="800" fill="#b06a76">100%</text>
+    <text x="100" y="148" text-anchor="middle" style="font-family:var(--f)" font-size="24" font-weight="800" fill="#b06a76" data-t="sealBot">أصلي</text>
   </svg>
   <div>
-    <h2>منتجاتنا مضمونة 100%</h2>
-    <p class="sub">مش أصلي؟ بنرجّعلك فلوسك فوراً!</p>
-    <a class="btn" href="#shop">تسوقي بثقة</a>
+    <h2 data-t="gH">منتجاتنا مضمونة 100%</h2>
+    <p class="sub" data-t="gSub">مش أصلي؟ بنرجّعلك فلوسك فوراً!</p>
+    <a class="btn" href="#shop" data-t="gBtn">تسوقي بثقة</a>
   </div>
 </div></section>
 
 <section class="wrap shop" id="shop">
-  <div class="sh"><h2>تسوقي منتجاتنا</h2><div class="chips" id="chips"></div></div>
+  <div class="sh"><h2 data-t="shopH">تسوقي منتجاتنا</h2><div class="chips" id="chips"></div></div>
   <div class="grid" id="grid"></div>
 </section>
 
 <section class="about" id="about"><div class="wrap">
   <img src="img/emblem.webp" alt="">
-  <h2>زورينا في إربد</h2>
-  <p>روزليا محل مكياج وعناية في قلب إربد، شارع الملك طلال. بتلاقي عنا ماركات أصلية بأسعار حلوة، وإذا ما بتقدري تيجي، منوصلك لباب البيت بكل المحافظات.</p>
-  <div class="cta" style="justify-content:center"><a class="btn ghost" href="https://www.instagram.com/rozlia.beauty/">تابعينا على إنستغرام</a></div>
+  <h2 data-t="aboutH">زورينا في إربد</h2>
+  <p data-t="aboutP">روزليا محل مكياج وعناية في قلب إربد، شارع الملك طلال. بتلاقي عنا ماركات أصلية بأسعار حلوة، وإذا ما بتقدري تيجي، منوصلك لباب البيت بكل المحافظات.</p>
+  <div class="cta" style="justify-content:center"><a class="btn ghost" href="https://www.instagram.com/rozlia.beauty/" data-t="follow">تابعينا على إنستغرام</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="ft">
-    <div><a class="brand" href="#" style="justify-content:inherit"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a><p style="margin-top:12px">وجهتك للجمال والعناية. منتجات أصلية بأسعار حلوة.</p></div>
-    <div><h4>العنوان</h4><p>إربد، شارع الملك طلال</p><p>هاتف: <span dir="ltr">078 139 4564</span></p></div>
-    <div><h4>تواصلي معنا</h4><p><a href="https://wa.me/962781394564">واتساب: <span dir="ltr">+962 7 8139 4564</span></a></p><p><a href="https://www.instagram.com/rozlia.beauty/">إنستغرام: <span dir="ltr">@rozlia.beauty</span></a></p></div>
+    <div><a class="brand" href="#" style="justify-content:inherit"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a><p style="margin-top:12px" data-t="ftTag">وجهتك للجمال والعناية. منتجات أصلية بأسعار حلوة.</p></div>
+    <div><h4 data-t="ftAddrH">العنوان</h4><p data-t="ftAddr">إربد، شارع الملك طلال</p><p><span data-t="ftPhone">هاتف:</span> <span dir="ltr">078 139 4564</span></p></div>
+    <div><h4 data-t="ftContact">تواصلي معنا</h4><p><a href="https://wa.me/962781394564"><span data-t="ftWa">واتساب:</span> <span dir="ltr">+962 7 8139 4564</span></a></p><p><a href="https://www.instagram.com/rozlia.beauty/"><span data-t="ftIg">إنستغرام:</span> <span dir="ltr">@rozlia.beauty</span></a></p></div>
   </div>
-  <p class="copy">© 2026 روزليا Ruzlia Beauty. جميع الحقوق محفوظة</p>
+  <p class="copy" data-t="copy">© 2026 روزليا Ruzlia Beauty. جميع الحقوق محفوظة</p>
 </div></footer>
 
 <a class="fab" href="https://wa.me/962781394564" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
 
-<button class="cbar" id="cbar" aria-label="عرض السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cbarTxt">عرض السلة</span><b id="cbarTot"></b></button>
+<button class="cbar" id="cbar" data-ta="aria-label|viewCart" aria-label="عرض السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cbarTxt">عرض السلة</span><b id="cbarTot"></b></button>
 <div class="veil" id="veil"></div>
-<aside class="drawer" id="drawer" aria-label="سلة المشتريات">
-  <div class="dh"><h2>سلة المشتريات</h2><button class="ic" id="close" aria-label="إغلاق">✕</button></div>
+<aside class="drawer" id="drawer" data-ta="aria-label|cartAria" aria-label="سلة المشتريات">
+  <div class="dh"><h2 data-t="cartAria">سلة المشتريات</h2><button class="ic" id="close" data-ta="aria-label|close" aria-label="إغلاق">✕</button></div>
   <div class="db">
     <div id="items"></div>
     <form id="form" novalidate>
-      <div class="total"><span>الإجمالي</span><span id="total">0 د.أ</span></div>
-      <p class="note">رسوم التوصيل بتتحدد عند تأكيد الطلب على واتساب.</p>
-      <label>الاسم الكامل *<input id="fn" autocomplete="name" required></label>
-      <label>رقم الهاتف *<input id="fp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
-      <div class="two"><label>المدينة<input id="fc"></label><label>العنوان<input id="fa"></label></div>
-      <label>ملاحظات<textarea id="fnote" rows="2"></textarea></label>
+      <div class="total"><span data-t="total">الإجمالي</span><span id="total">0 د.أ</span></div>
+      <p class="note" data-t="note">رسوم التوصيل بتتحدد عند تأكيد الطلب على واتساب.</p>
+      <label><span data-t="lName">الاسم الكامل *</span><input id="fn" autocomplete="name" required></label>
+      <label><span data-t="lPhone">رقم الهاتف *</span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+      <div class="two"><label><span data-t="lCity">المدينة</span><input id="fc"></label><label><span data-t="lAddr">العنوان</span><input id="fa"></label></div>
+      <label><span data-t="lNotes">ملاحظات</span><textarea id="fnote" rows="2"></textarea></label>
       <p class="err" id="err"></p>
-      <button class="btn wa" type="submit">إرسال الطلب عبر واتساب</button>
+      <button class="btn wa" type="submit" data-t="send">إرسال الطلب عبر واتساب</button>
     </form>
   </div>
 </aside>
@@ -242,50 +249,94 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 <script>
 {
 const WA='962781394564';
+const TR={
+ mq:'Güzellik zaten sende, biz sadece bir dokunuş katıyoruz ❣️',
+ navAria:'Kategoriler',navPerf:'Parfümler',navMakeup:'Makyaj',navSkin:'Cilt Bakımı',navAbout:'Hakkımızda',
+ cartAria:'Alışveriş Sepeti',cartLbl:'Sepet',viewCart:'Sepeti gör',close:'Kapat',
+ kick:'Ruzlia Makyaj ve Bakım',
+ h1:'Güzelliğin <em>lüks bir dokunuşu</em> hak ediyor',
+ heroP:'Dünyaca ünlü marka ve firmalardan makyaj, cilt bakımı ve parfüm ürünleri; %100 orijinal ve sana yakışsın diye özenle seçildi. Evinin rahatlığında sipariş ver, kapına kadar gelsin.',
+ shopNow:'Hemen Alışveriş Yap',askWa:'WhatsApp’tan Sor',
+ f1h:'%100 Orijinallik Garantisi',f1p:'Orijinal değil mi? Paranı hemen iade ediyoruz!',
+ f2h:'Orijinal Marka ve Ürünler',f2p:'Özenle seçilmiş orijinal ürünler.',
+ f3h:'24 Saat İçinde Ürdün’ün Her Yerine Teslimat',f3p:'Siparişin kapına kadar.',
+ f4h:'Kapıda Ödeme',f4p:'Sipariş ver, teslimatta öde.',
+ sealTop:'GARANTİ',sealBot:'ORİJİNAL',
+ gH:'Ürünlerimiz %100 Garantili',gSub:'Orijinal değil mi? Paranı hemen iade ediyoruz!',gBtn:'Güvenle Alışveriş Yap',
+ shopH:'Ürünlerimizi Keşfet',
+ aboutH:'İrbid’de Bizi Ziyaret Et',
+ aboutP:'Ruzlia, İrbid’in kalbinde, Kral Talal Caddesi’nde bir makyaj ve bakım mağazası. Uygun fiyatlı orijinal markalar bulabilirsin; gelemiyorsan Ürdün’ün her yerine kapına kadar teslim ediyoruz.',
+ follow:'Instagram’da Takip Et',
+ ftTag:'Güzellik ve bakım adresin. Uygun fiyatlı orijinal ürünler.',ftAddrH:'Adres',ftAddr:'İrbid, Kral Talal Caddesi',ftPhone:'Telefon:',ftContact:'Bize Ulaş',ftWa:'WhatsApp:',ftIg:'Instagram:',
+ copy:'© 2026 Ruzlia Beauty. Tüm hakları saklıdır.',
+ total:'Toplam',note:'Teslimat ücreti, sipariş WhatsApp’tan onaylanırken belirlenir.',
+ lName:'Ad Soyad *',lPhone:'Telefon Numarası *',lCity:'Şehir',lAddr:'Adres',lNotes:'Notlar',send:'Siparişi WhatsApp’tan Gönder'
+};
+const D={
+ ar:{all:'الكل',perf:'عطور',makeup:'مكياج',skin:'عناية بالبشرة',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',view:'عرض السلة',cur:' د.أ'},
+ tr:{all:'Tümü',perf:'Parfüm',makeup:'Makyaj',skin:'Cilt Bakımı',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',view:'Sepeti Gör',cur:' JD'}
+};
 const P=[
- {id:'scrub',n:'Clean & Clear Daily Scrub',c:'عناية بالبشرة',pr:5,img:'img/scrub.jpg',d:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.'},
- {id:'yara',n:'Lattafa Yara Eau de Parfum',c:'عطور',pr:10,img:'img/yara.jpg',d:'لمسة من الأنوثة والجاذبية في كل رشة، لإطلالة أنيقة ورائحة لا تُنسى.'},
- {id:'mascara',n:'Essence I Love Extreme Mascara',c:'مكياج',pr:3,img:'img/mascara.jpg',d:'رموش أكثف وأكثر امتلاءً من أول لمسة، لمظهر جريء وحجم لافت.'},
- {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'عناية بالبشرة',pr:5,img:'img/micellar.jpg',d:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.'},
- {id:'fixing',n:'Golden Rose Makeup Fixing Spray',c:'مكياج',pr:5,img:'img/fixing.jpg',d:'بخاخ تثبيت يطيل ثبات المكياج ويحافظ على مظهره المنعش طول اليوم.'}
+ {id:'scrub',n:'Clean & Clear Daily Scrub',c:'skin',pr:5,img:'img/scrub.jpg',d:{ar:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.',tr:'Salisilik asit ve doğal peeling tanecikleriyle günlük peeling; cildi temizler, siyah nokta görünümünü azaltır.'}},
+ {id:'yara',n:'Lattafa Yara Eau de Parfum',c:'perf',pr:10,img:'img/yara.jpg',d:{ar:'لمسة من الأنوثة والجاذبية في كل رشة، لإطلالة أنيقة ورائحة لا تُنسى.',tr:'Her sıkışta kadınsılık ve çekicilik; şık bir görünüm ve unutulmaz bir koku.'}},
+ {id:'mascara',n:'Essence I Love Extreme Mascara',c:'makeup',pr:3,img:'img/mascara.jpg',d:{ar:'رموش أكثف وأكثر امتلاءً من أول لمسة، لمظهر جريء وحجم لافت.',tr:'İlk dokunuşta daha yoğun ve dolgun kirpikler; cesur bir görünüm, dikkat çeken hacim.'}},
+ {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'skin',pr:5,img:'img/micellar.jpg',d:{ar:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.',tr:'Makyajı temizler, cildi durulama gerektirmeden nazikçe arındırır; hassas ciltlere bile uygundur.'}},
+ {id:'fixing',n:'Golden Rose Makeup Fixing Spray',c:'makeup',pr:5,img:'img/fixing.jpg',d:{ar:'بخاخ تثبيت يطيل ثبات المكياج ويحافظ على مظهره المنعش طول اليوم.',tr:'Makyajın kalıcılığını uzatan, gün boyu taze görünümünü koruyan sabitleyici sprey.'}}
 ];
-const cats=['الكل','عطور','مكياج','عناية بالبشرة'];
+const cats=['all','perf','makeup','skin'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const jd=v=>(Number.isInteger(v)?v:v.toFixed(2))+' د.أ';
-let cat='الكل',cart={};
+let lang='ar',cat='all',cart={};
+const AR={};
+document.querySelectorAll('[data-t]').forEach(el=>{AR[el.dataset.t]=el.innerHTML});
+document.querySelectorAll('[data-ta]').forEach(el=>{const [a,k]=el.dataset.ta.split('|');if(!(k in AR))AR[k]=el.getAttribute(a)});
+const t=k=>D[lang][k];
+const money=v=>(Number.isInteger(v)?v:v.toFixed(2))+t('cur');
 try{cart=JSON.parse(localStorage.getItem('ruzliaCart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ruzliaCart',JSON.stringify(cart))}catch(e){}};
 const live=()=>Object.keys(cart).filter(id=>P.find(p=>p.id===id)&&cart[id]>0);
 
-function chips(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function setLang(l){
+  lang=l==='tr'?'tr':'ar';
+  const h=document.documentElement;h.lang=lang;h.dir=lang==='tr'?'ltr':'rtl';
+  const src=lang==='tr'?TR:AR;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=src[el.dataset.t];if(v!=null)el.innerHTML=v});
+  document.querySelectorAll('[data-ta]').forEach(el=>{const [a,k]=el.dataset.ta.split('|');const v=src[k];if(v!=null)el.setAttribute(a,v.replace(/<[^>]+>/g,''))});
+  const b=$('langBtn');b.textContent=lang==='tr'?'ع':'TR';b.setAttribute('aria-label',lang==='tr'?'العربية':'Türkçe');
+  document.querySelectorAll('.seal text[data-t="sealBot"]').forEach(el=>el.setAttribute('font-size',lang==='tr'?'19':'24'));
+  document.title=lang==='tr'?'Ruzlia Beauty | Makyaj ve Bakım':'روزليا | Ruzlia Beauty';
+  try{localStorage.setItem('ruzliaLang',lang)}catch(e){}
+  chips();grid();renderCart();
+}
+function chips(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${esc(t(c))}</button>`).join('')}
 function grid(){
-  const list=P.filter(p=>cat==='الكل'||p.c===cat);
-  $('grid').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></div><div class="cb"><span class="cat">${esc(p.c)}</span><h3 dir="ltr" style="text-align:right">${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="row"><span class="price">${jd(p.pr)}</span><button class="add" data-add="${p.id}">أضيفي للسلة</button></div></div></article>`).join('');
+  const list=P.filter(p=>cat==='all'||p.c===cat);
+  $('grid').innerHTML=list.map(p=>`<article class="card"><div class="ph"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p>${esc(p.d[lang])}</p><div class="row"><span class="price">${money(p.pr)}</span><button class="add" data-add="${p.id}">${esc(t('add'))}</button></div></div></article>`).join('');
 }
 function renderCart(){
   const ids=live();
-  $('badge').textContent=ids.reduce((s,id)=>s+cart[id],0)||'';
-  $('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="item"><img src="${p.img}" alt=""><div><h4 dir="ltr" style="text-align:right">${esc(p.n)}</h4><div class="qty"><button data-q="${id}" data-d="1" aria-label="زيادة">+</button><span>${cart[id]}</span><button data-q="${id}" data-d="-1" aria-label="إنقاص">−</button></div></div><div style="text-align:left"><div class="price" style="font-size:16px">${jd(p.pr*cart[id])}</div><button class="rm" data-rm="${id}">حذف</button></div></div>`}).join(''):'<p class="empty">السلة فاضية. أضيفي منتجاتك المفضلة.</p>';
-  const tot=ids.reduce((s,id)=>s+P.find(p=>p.id===id).pr*cart[id],0),cnt=ids.reduce((s,id)=>s+cart[id],0);
-  $('total').textContent=jd(tot);
+  const cnt=ids.reduce((s,id)=>s+cart[id],0),tot=ids.reduce((s,id)=>s+P.find(p=>p.id===id).pr*cart[id],0);
+  $('badge').textContent=cnt||'';
+  $('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="item"><img src="${p.img}" alt=""><div><h4 dir="ltr" style="text-align:start">${esc(p.n)}</h4><div class="qty"><button data-q="${id}" data-d="1" aria-label="${esc(t('inc'))}">+</button><span>${cart[id]}</span><button data-q="${id}" data-d="-1" aria-label="${esc(t('dec'))}">−</button></div></div><div style="text-align:end"><div class="price" style="font-size:16px">${money(p.pr*cart[id])}</div><button class="rm" data-rm="${id}">${esc(t('rm'))}</button></div></div>`}).join(''):`<p class="empty">${esc(t('empty'))}</p>`;
+  $('total').textContent=money(tot);
   $('cbar').classList.toggle('show',cnt>0);
-  $('cbarTxt').textContent='عرض السلة ('+cnt+')';
-  $('cbarTot').textContent=jd(tot);
+  $('cbarTxt').textContent=t('view')+' ('+cnt+')';
+  $('cbarTot').textContent=money(tot);
   $('form').style.display=ids.length?'grid':'none';
 }
 let tt;
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
 const openCart=o=>document.body.classList.toggle('open',o);
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button,a');if(!t)return;
-  if(t.dataset.c){cat=t.dataset.c;chips();grid()}
-  else if(t.dataset.go){cat=t.dataset.go;chips();grid()}
-  else if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;save();renderCart();toast('تمت الإضافة إلى السلة');for(const el of [$('cartBtn'),$('cbar')]){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
-  else if(t.dataset.q){const id=t.dataset.q;cart[id]=Math.max(1,cart[id]+Number(t.dataset.d));save();renderCart()}
-  else if(t.dataset.rm){delete cart[t.dataset.rm];save();renderCart()}
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.dataset.c){cat=b.dataset.c;chips();grid()}
+  else if(b.dataset.go){cat=b.dataset.go;chips();grid()}
+  else if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;save();renderCart();toast(t('added'));for(const el of [$('cartBtn'),$('cbar')]){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
+  else if(b.dataset.q){const id=b.dataset.q;cart[id]=Math.max(1,cart[id]+Number(b.dataset.d));save();renderCart()}
+  else if(b.dataset.rm){delete cart[b.dataset.rm];save();renderCart()}
 });
+$('langBtn').onclick=()=>setLang(lang==='tr'?'ar':'tr');
 $('cartBtn').onclick=()=>openCart(true);
 $('cbar').onclick=()=>openCart(true);
 $('close').onclick=()=>openCart(false);
@@ -295,15 +346,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('fn').value.trim(),phone=$('fp').value.trim();
-  if(!name||!phone){$('err').textContent='الرجاء تعبئة الاسم ورقم الهاتف.';return}
+  if(!name||!phone){$('err').textContent=t('err');return}
   $('err').textContent='';
   let total=0;
-  const lines=live().map(id=>{const p=P.find(x=>x.id===id);total+=p.pr*cart[id];return `• ${p.n} × ${cart[id]} = ${jd(p.pr*cart[id])}`});
-  const msg=['طلب جديد من موقع روزليا','',...lines,'',`الإجمالي: ${jd(total)}`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value.trim()||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
+  const lines=live().map(id=>{const p=P.find(x=>x.id===id);total+=p.pr*cart[id];return `• ${p.n} × ${cart[id]} = ${p.pr*cart[id]} د.أ`});
+  const msg=['طلب جديد من موقع روزليا'+(lang==='tr'?' (الزبونة اختارت اللغة التركية)':''),'',...lines,'',`الإجمالي: ${total} د.أ`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value.trim()||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
   window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 });
 
-chips();grid();renderCart();
+let start='ar';
+try{start=localStorage.getItem('ruzliaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'ar')}catch(e){}
+if(location.hash==='#tr')start='tr';if(location.hash==='#ar')start='ar';
+setLang(start);
 }
 </script>
 </body>
