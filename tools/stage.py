@@ -3,6 +3,7 @@ usage: python3 stage.py in.jpg out.jpg"""
 import sys, numpy as np, cv2
 from PIL import Image, ImageFilter
 S=800
+MINFRAC=0.04
 def backdrop():
     yy,xx=np.mgrid[0:S,0:S].astype(np.float32)*(1066/S)
     d=(0.55*xx+yy-800)/1.141
@@ -26,7 +27,7 @@ def cutout(im):
     solid=((a.min(-1)<215)|((a.max(-1).astype(int)-a.min(-1))>30)).astype(np.uint8)
     n,lab,st,_=cv2.connectedComponentsWithStats(cv2.dilate(solid,np.ones((9,9),np.uint8)),8)
     if n>1:
-        big=st[1:,cv2.CC_STAT_AREA].max(); keep=np.zeros(n,bool); keep[1:]=st[1:,cv2.CC_STAT_AREA]>=big*0.04
+        big=st[1:,cv2.CC_STAT_AREA].max(); keep=np.zeros(n,bool); keep[1:]=st[1:,cv2.CC_STAT_AREA]>=big*MINFRAC
         alpha[~keep[lab]]=0
     alpha=cv2.erode(alpha,np.ones((2,2),np.uint8)); alpha=cv2.GaussianBlur(alpha,(3,3),0)
     rgba=np.dstack([a,alpha]); out=Image.fromarray(rgba,'RGBA'); return out.crop(out.getbbox())
@@ -46,3 +47,26 @@ def stage(src,dst,hmax=0.62,wmax=0.70):
     bg.alpha_composite(p,(x,y))
     bg.convert('RGB').save(dst,quality=88,optimize=True)
 if __name__=='__main__': stage(sys.argv[1],sys.argv[2],*(float(v) for v in sys.argv[3:5]))
+
+def white(src,dst,hmax=0.80,wmax=0.80,light_bg=False):
+    """Product centered on plain white, consistent size."""
+    im=Image.open(src).convert('RGB')
+    if light_bg:
+        a=np.asarray(im).astype(int); h,w=a.shape[:2]
+        luma=(a[...,0]*0.3+a[...,1]*0.59+a[...,2]*0.11)
+        bgm=((luma>150)&(a[...,0]>200)).astype(np.uint8)*255
+        ff=np.zeros((h+2,w+2),np.uint8); reach=np.zeros((h,w),np.uint8)
+        for (x,y) in [(x,0) for x in range(0,w,9)]+[(x,h-1) for x in range(0,w,9)]+[(0,y) for y in range(0,h,9)]+[(w-1,y) for y in range(0,h,9)]:
+            if bgm[y,x] and not reach[y,x]:
+                ff[:]=0; cv2.floodFill(bgm.copy(),ff,(x,y),128,flags=8|(255<<8)|cv2.FLOODFILL_MASK_ONLY); reach|=ff[1:-1,1:-1]
+        alpha=(reach==0).astype(np.uint8)*255
+        n,lab,st,_=cv2.connectedComponentsWithStats(alpha,8)
+        if n>1:
+            big=st[1:,cv2.CC_STAT_AREA].max(); keep=np.zeros(n,bool); keep[1:]=st[1:,cv2.CC_STAT_AREA]>=big*0.05; alpha[~keep[lab]]=0
+        alpha=cv2.GaussianBlur(cv2.erode(alpha,np.ones((2,2),np.uint8)),(3,3),0)
+        p=Image.fromarray(np.dstack([np.asarray(im),alpha]),'RGBA'); p=p.crop(p.getbbox())
+    else:
+        p=cutout(im)
+    k=min(S*wmax/p.width,S*hmax/p.height); p=p.resize((max(1,int(p.width*k)),max(1,int(p.height*k))),Image.LANCZOS)
+    bg=Image.new('RGBA',(S,S),(255,255,255,255)); bg.alpha_composite(p,((S-p.width)//2,(S-p.height)//2))
+    bg.convert('RGB').save(dst,quality=88,optimize=True)
