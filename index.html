@@ -21,7 +21,11 @@ a{color:inherit}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.top{background:var(--grad);color:#fff;text-align:center;font-size:14px;padding:7px 12px;font-weight:700}
+.top{background:var(--grad);color:#fff;font-size:15px;font-weight:700;overflow:hidden;white-space:nowrap;padding:9px 0}
+.mq{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq span{padding-inline:28px}
+.top:hover .mq{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -131,7 +135,7 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 </style>
 </head>
 <body>
-<div class="top">أصلي 100% أو فلوسك بترجعلك • توصيل لجميع المحافظات • الدفع عند الاستلام</div>
+<div class="top" role="marquee" aria-label="يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️"><div class="mq" aria-hidden="true"><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span><span>يا حلوة الجمال فيكي، احنا بس بنضيف لمسة ❣️</span></div></div>
 <header><div class="wrap hd">
   <a class="brand" href="#" aria-label="روزليا Ruzlia Beauty"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a>
   <nav aria-label="الأقسام">
