@@ -106,7 +106,7 @@ nav a:hover{color:var(--rose)}
 .cat{font-size:13px;color:var(--rose);font-weight:700}
 .card h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
 .card p{margin:0;color:var(--mute);font-size:14px;flex:1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:6px}
 .price{font-weight:800;font-size:20px;white-space:nowrap;color:var(--gold)}
 .add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;white-space:nowrap}
 .about{background:var(--pink);padding:clamp(40px,6vw,72px) 0;text-align:center}
@@ -234,6 +234,7 @@ input,textarea{font:16px var(--f);padding:11px 14px;border-radius:12px;border:1p
     <div id="items"></div>
     <form id="form" novalidate>
       <div class="total"><span data-t="total">الإجمالي</span><span id="total">0 د.أ</span></div>
+      <p class="note" id="fx" hidden></p>
       <p class="note" data-t="note">رسوم التوصيل بتتحدد عند تأكيد الطلب على واتساب.</p>
       <label><span data-t="lName">الاسم الكامل *</span><input id="fn" autocomplete="name" required></label>
       <label><span data-t="lPhone">رقم الهاتف *</span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
@@ -273,8 +274,8 @@ const TR={
  lName:'Ad Soyad *',lPhone:'Telefon Numarası *',lCity:'Şehir',lAddr:'Adres',lNotes:'Notlar',send:'Siparişi WhatsApp’tan Gönder'
 };
 const D={
- ar:{all:'الكل',perf:'عطور',makeup:'مكياج',skin:'عناية بالبشرة',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',view:'عرض السلة',cur:' د.أ'},
- tr:{all:'Tümü',perf:'Parfüm',makeup:'Makyaj',skin:'Cilt Bakımı',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',view:'Sepeti Gör',cur:' JD'}
+ ar:{all:'الكل',perf:'عطور',makeup:'مكياج',skin:'عناية بالبشرة',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',view:'عرض السلة',cur:' د.أ',fx:''},
+ tr:{all:'Tümü',perf:'Parfüm',makeup:'Makyaj',skin:'Cilt Bakımı',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',view:'Sepeti Gör',cur:' ₺',fx:'Fiyatlar güncel kura göre Türk lirası olarak gösterilir; ödeme Ürdün dinarı (JD) ile yapılır.'}
 };
 const P=[
  {id:'scrub',n:'Clean & Clear Daily Scrub',c:'skin',pr:5,img:'img/scrub.jpg',d:{ar:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.',tr:'Salisilik asit ve doğal peeling tanecikleriyle günlük peeling; cildi temizler, siyah nokta görünümünü azaltır.'}},
@@ -291,7 +292,14 @@ const AR={};
 document.querySelectorAll('[data-t]').forEach(el=>{AR[el.dataset.t]=el.innerHTML});
 document.querySelectorAll('[data-ta]').forEach(el=>{const [a,k]=el.dataset.ta.split('|');if(!(k in AR))AR[k]=el.getAttribute(a)});
 const t=k=>D[lang][k];
-const money=v=>(Number.isInteger(v)?v:v.toFixed(2))+t('cur');
+let RATE=68;
+try{const c=JSON.parse(localStorage.getItem('ruzliaRate')||'null');if(c&&c.r>0)RATE=c.r}catch(e){}
+const jdTxt=v=>(Number.isInteger(v)?v:v.toFixed(2))+' JD';
+const money=v=>lang==='tr'?Math.round(v*RATE).toLocaleString('tr-TR')+' ₺':(Number.isInteger(v)?v:v.toFixed(2))+' د.أ';
+function loadRate(){
+  try{const c=JSON.parse(localStorage.getItem('ruzliaRate')||'null');if(c&&Date.now()-c.at<6*3600e3)return}catch(e){}
+  fetch('https://open.er-api.com/v6/latest/JOD').then(r=>r.json()).then(j=>{const r=j&&j.rates&&j.rates.TRY;if(r>0){RATE=r;try{localStorage.setItem('ruzliaRate',JSON.stringify({r,at:Date.now()}))}catch(e){}if(lang==='tr'){grid();renderCart()}}}).catch(()=>{});
+}
 try{cart=JSON.parse(localStorage.getItem('ruzliaCart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ruzliaCart',JSON.stringify(cart))}catch(e){}};
 const live=()=>Object.keys(cart).filter(id=>P.find(p=>p.id===id)&&cart[id]>0);
@@ -318,7 +326,8 @@ function renderCart(){
   const cnt=ids.reduce((s,id)=>s+cart[id],0),tot=ids.reduce((s,id)=>s+P.find(p=>p.id===id).pr*cart[id],0);
   $('badge').textContent=cnt||'';
   $('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="item"><img src="${p.img}" alt=""><div><h4 dir="ltr" style="text-align:start">${esc(p.n)}</h4><div class="qty"><button data-q="${id}" data-d="1" aria-label="${esc(t('inc'))}">+</button><span>${cart[id]}</span><button data-q="${id}" data-d="-1" aria-label="${esc(t('dec'))}">−</button></div></div><div style="text-align:end"><div class="price" style="font-size:16px">${money(p.pr*cart[id])}</div><button class="rm" data-rm="${id}">${esc(t('rm'))}</button></div></div>`}).join(''):`<p class="empty">${esc(t('empty'))}</p>`;
-  $('total').textContent=money(tot);
+  $('total').textContent=money(tot)+(lang==='tr'&&tot?' ('+jdTxt(tot)+')':'');
+  $('fx').textContent=t('fx');$('fx').hidden=!t('fx');
   $('cbar').classList.toggle('show',cnt>0);
   $('cbarTxt').textContent=t('view')+' ('+cnt+')';
   $('cbarTot').textContent=money(tot);
@@ -358,6 +367,7 @@ let start='ar';
 try{start=localStorage.getItem('ruzliaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'ar')}catch(e){}
 if(location.hash==='#tr')start='tr';if(location.hash==='#ar')start='ar';
 setLang(start);
+loadRate();
 }
 </script>
 </body>
