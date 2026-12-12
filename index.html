@@ -390,12 +390,16 @@ const P=[
  {id:'lp-sculpted',n:'Essence Lash Princess Sculpted Volume Mascara',c:'mascara',pr:3,imgs:['img/lp-sculpted.jpg'],d:{ar:'كثافة مرسومة بدقة، بتفصل الرموش وبتعطيها حجم واضح.',tr:'Kirpikleri ayırıp şekillendiren, belirgin hacim veren formül.'}},
  {id:'false-lashes',n:'Essence The False Lashes Mascara Extreme Volume & Curl',c:'mascara',pr:3,imgs:['img/false-lashes.jpg'],d:{ar:'ماسكارا بكثافة وانحناءة قوية، لإطلالة رموش صناعية بدون تركيب.',tr:'Takma kirpik takmadan ekstra hacim ve kıvrım veren maskara.'}},
  {id:'ilove-volume',n:'Essence I Love Extreme Volume Mascara',c:'mascara',pr:3,badge:'hr',imgs:['img/ilove-volume.jpg'],d:{ar:'ماسكارا بحجم مضاعف ولون أسود عميق، لرموش جريئة ولافتة.',tr:'Derin siyah renk ve yoğun hacimle cesur, dikkat çekici kirpikler.'}},
+ {id:'mb-falsies',n:'Maybelline The Falsies Lash Lift Mascara',c:'mascara',pr:7.5,imgs:['img/mb-falsies.jpg'],d:{ar:'ماسكارا بترفع رموشك وبتعطيها طول وكثافة بمظهر الرموش الصناعية.',tr:'Kirpikleri kaldıran, takma kirpik etkisiyle uzunluk ve hacim veren maskara.'}},
+ {id:'mb-skyhigh',n:'Maybelline Lash Sensational Sky High Mascara',c:'mascara',pr:7.5,imgs:['img/mb-skyhigh.jpg'],d:{ar:'الماسكارا الشهيرة من ميبيلين، بتطوّل رموشك لأقصى حد وبتعطيها حجم خفيف وطبيعي.',tr:'Maybelline’in ünlü maskarası; kirpikleri sınırsız uzatır, hafif ve doğal hacim verir.'}},
+ {id:'es-lwl',n:'Essence Lash Without Limits Extreme Lengthening & Volume Mascara',c:'mascara',pr:4,imgs:['img/es-lwl.jpg'],d:{ar:'ماسكارا بتطويل قوي وكثافة، ما بتلطّخ وبتنشال بسهولة بالماي الدافي.',tr:'Ekstra uzunluk ve hacim; bulaşma yapmaz, ılık suyla kolayca çıkar.'}},
+ {id:'es-crazy-wp',n:'Essence I Love Extreme Crazy Volume Waterproof Mascara',c:'mascara',pr:3,imgs:['img/es-crazy-wp.jpg'],d:{ar:'كثافة جنونية بتركيبة مقاومة للماء، بتثبت طول اليوم.',tr:'Suya dayanıklı formülle çılgın hacim; gün boyu kalıcı.'}},
  {id:'fl-mascara',n:'Flormar Volume Up Mascara',c:'mascara',pr:9.5,imgs:['img/mascara-1.jpg','img/mascara-2.jpg'],d:{ar:'ماسكارا بلون أسود غني، بتعطي رموشك كثافة وانحناءة واضحة.',tr:'Zengin siyah pigmentli maskara; kirpiklere hacim ve belirgin bir kıvrım kazandırır.'}},
  {id:'scrub',n:'Clean & Clear Daily Scrub',c:'skin',pr:5,imgs:['img/scrub.jpg'],d:{ar:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.',tr:'Salisilik asit ve doğal peeling tanecikleriyle günlük peeling; cildi temizler, siyah nokta görünümünü azaltır.'}},
  {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'skin',pr:5,imgs:['img/micellar.jpg'],d:{ar:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.',tr:'Makyajı temizler, cildi durulama gerektirmeden nazikçe arındırır; hassas ciltlere bile uygundur.'}}
 ];
 const cats=['all','perf','makeup','mascara','skin'];
-const V='?v=7';
+const V='?v=8';
 P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
 const CITIES=[['إربد','İrbid'],['عمّان','Amman'],['الزرقاء','Zerka'],['المفرق','Mafrak'],['عجلون','Aclun'],['جرش','Ceraş'],['البلقاء (السلط)','Belka (Salt)'],['مادبا','Medeba'],['الكرك','Kerek'],['الطفيلة','Tafile'],['معان','Maan'],['العقبة','Akabe']];
 function cities(){const sel=$('fc'),v=sel.value;sel.innerHTML=`<option value="">${esc(t('pickCity'))}</option>`+CITIES.map(c=>`<option value="${esc(c[0])}">${esc(lang==='tr'?c[1]:c[0])}</option>`).join('');sel.value=v}
