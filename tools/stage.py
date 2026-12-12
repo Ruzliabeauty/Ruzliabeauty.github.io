@@ -22,11 +22,17 @@ def cutout(im):
             ff[:]=0; cv2.floodFill(m.copy(),ff,(x,y),128,flags=8|(255<<8)|cv2.FLOODFILL_MASK_ONLY)
             reach|=ff[1:-1,1:-1]
     alpha=(reach==0).astype(np.uint8)*255
+    # drop faint stray marks: keep pixels that are clearly non-white, then keep big components only
+    solid=((a.min(-1)<215)|((a.max(-1).astype(int)-a.min(-1))>30)).astype(np.uint8)
+    n,lab,st,_=cv2.connectedComponentsWithStats(cv2.dilate(solid,np.ones((9,9),np.uint8)),8)
+    if n>1:
+        big=st[1:,cv2.CC_STAT_AREA].max(); keep=np.zeros(n,bool); keep[1:]=st[1:,cv2.CC_STAT_AREA]>=big*0.04
+        alpha[~keep[lab]]=0
     alpha=cv2.erode(alpha,np.ones((2,2),np.uint8)); alpha=cv2.GaussianBlur(alpha,(3,3),0)
     rgba=np.dstack([a,alpha]); out=Image.fromarray(rgba,'RGBA'); return out.crop(out.getbbox())
-def stage(src,dst):
+def stage(src,dst,hmax=0.62,wmax=0.70):
     p=cutout(Image.open(src)); bg=Image.fromarray(backdrop()).convert('RGBA')
-    bw,bh=S*0.70,S*0.62; k=min(bw/p.width,bh/p.height); p=p.resize((max(1,int(p.width*k)),max(1,int(p.height*k))),Image.LANCZOS)
+    bw,bh=S*wmax,S*hmax; k=min(bw/p.width,bh/p.height); p=p.resize((max(1,int(p.width*k)),max(1,int(p.height*k))),Image.LANCZOS)
     base=int(S*0.80); x=(S-p.width)//2; y=base-p.height
     # contact shadow
     sh=Image.new('L',(S,S),0); sw=int(p.width*0.9); 
@@ -39,4 +45,4 @@ def stage(src,dst):
     bg.alpha_composite(Image.fromarray(ra,'RGBA'),(x,base+2))
     bg.alpha_composite(p,(x,y))
     bg.convert('RGB').save(dst,quality=88,optimize=True)
-if __name__=='__main__': stage(sys.argv[1],sys.argv[2])
+if __name__=='__main__': stage(sys.argv[1],sys.argv[2],*(float(v) for v in sys.argv[3:5]))
