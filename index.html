@@ -388,6 +388,8 @@ const P=[
  {id:'fl-compact',n:'Flormar Compact Powder',c:'makeup',pr:4.5,sh:['89','90','91','95','97','98'],imgs:['img/compact-powder.jpg'],d:{ar:'بودرة مضغوطة عملية للشنطة، بتوحّد لون البشرة وبتعطي لمسة ناعمة.',tr:'Çantada taşınabilen pratik sıkıştırılmış pudra; ten tonunu eşitler, yumuşak bir bitiş verir.'}}
 ];
 const cats=['all','perf','makeup','skin'];
+const V='?v=4';
+P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
 const CITIES=[['إربد','İrbid'],['عمّان','Amman'],['الزرقاء','Zerka'],['المفرق','Mafrak'],['عجلون','Aclun'],['جرش','Ceraş'],['البلقاء (السلط)','Belka (Salt)'],['مادبا','Medeba'],['الكرك','Kerek'],['الطفيلة','Tafile'],['معان','Maan'],['العقبة','Akabe']];
 function cities(){const sel=$('fc'),v=sel.value;sel.innerHTML=`<option value="">${esc(t('pickCity'))}</option>`+CITIES.map(c=>`<option value="${esc(c[0])}">${esc(lang==='tr'?c[1]:c[0])}</option>`).join('');sel.value=v}
 const $=id=>document.getElementById(id);
