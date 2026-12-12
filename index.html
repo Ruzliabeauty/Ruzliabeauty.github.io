@@ -7,13 +7,13 @@
 <meta name="description" content="روزليا للمكياج والعناية في إربد: عطور، مكياج، وعناية بالبشرة من ماركات أصلية. توصيل لجميع المحافظات والدفع عند الاستلام.">
 <meta property="og:title" content="روزليا | Ruzlia Beauty">
 <meta property="og:description" content="عطور، مكياج، وعناية بالبشرة من ماركات أصلية. اطلبي عبر واتساب.">
-<meta property="og:image" content="img/logo.png">
+<meta property="og:image" content="https://ruzliabeauty.github.io/img/og.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120c0e;--bg2:#1c1416;--line:#3a2a2e;--ink:#fbf3f4;--mute:#cdb5b9;--rose:#e8b4b8;--rg:#b76e79;--gold:#e2ba64;--wa:#25d366;--grad:linear-gradient(135deg,#f3c9c4,#d99a9e 55%,#b76e79)}
+:root{color-scheme:light;--bg:#fff;--bg2:#fff5f8;--pink:#fde4ec;--line:#f3d2dc;--ink:#3b2328;--mute:#86666d;--rose:#b76e79;--rg:#b76e79;--gold:#b8862b;--wa:#25d366;--grad:linear-gradient(135deg,#e6b3a8,#c98a8f 50%,#b06a76)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,Tahoma,sans-serif;overflow-x:clip}
@@ -21,8 +21,8 @@ a{color:inherit}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.top{background:var(--grad);color:#2a1418;text-align:center;font-size:14px;padding:7px 12px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:rgba(18,12,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{background:var(--grad);color:#fff;text-align:center;font-size:14px;padding:7px 12px;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:46px;width:auto}
@@ -35,21 +35,21 @@ nav a:hover{color:var(--rose)}
 .icons{display:flex;gap:8px}
 .ic{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;text-decoration:none}
 .ic svg{width:20px;height:20px}
-.badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#2a1418;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 .badge:empty{display:none}
-.hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 30% 40%,rgba(183,110,121,.28),transparent 70%),radial-gradient(40% 60% at 85% 70%,rgba(226,186,100,.12),transparent 70%)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(55% 75% at 28% 45%,#fff 0,#fff 30%,transparent 70%),linear-gradient(160deg,#fde4ec,#fff6f9 55%,#f8dbe4)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(36px,6vw,88px)}
 .kick{color:var(--rose);font-weight:700;margin:0 0 10px}
 .hero h1{font:800 clamp(34px,5vw,56px)/1.15 Tajawal,sans-serif;margin:0 0 16px;text-wrap:balance}
 .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--grad);color:#2a1418;font-weight:800;text-decoration:none}
-.btn.ghost{background:none;border:1px solid var(--rose);color:var(--rose)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(176,106,118,.25)}
+.btn.ghost{background:#fff;border:1px solid var(--rose);color:var(--rose);box-shadow:none}
 .logoBig{display:grid;place-items:center}
-.logoBig img{width:min(420px,100%);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5));animation:rise 1.2s ease-out both}
+.logoBig img{width:min(420px,100%);height:auto;filter:drop-shadow(0 10px 24px rgba(176,106,118,.15));animation:rise 1.2s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);background:var(--bg2)}
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);background:var(--pink)}
 .promise div{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 10px;font-weight:700;text-align:center}
 .promise div+div{border-inline-start:1px solid var(--line)}
 .promise svg{width:22px;height:22px;color:var(--rose);flex:none}
@@ -57,10 +57,10 @@ nav a:hover{color:var(--rose)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .shop h2{font:800 clamp(28px,4vw,40px)/1.1 Tajawal,sans-serif;margin:0}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
-.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:500}
-.chip[aria-pressed=true]{background:var(--grad);color:#2a1418;border-color:transparent;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{background:#fff;box-shadow:0 6px 24px rgba(176,106,118,.08);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
 .card:hover{transform:translateY(-4px);border-color:var(--rg)}
 .ph{background:#fff;aspect-ratio:1;padding:14px;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:contain}
@@ -70,12 +70,12 @@ nav a:hover{color:var(--rose)}
 .card p{margin:0;color:var(--mute);font-size:14px;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .price{font-weight:800;font-size:20px;white-space:nowrap;color:var(--gold)}
-.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#2a1418;font-weight:800;white-space:nowrap}
-.about{border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) 0;text-align:center}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;white-space:nowrap}
+.about{background:var(--pink);padding:clamp(40px,6vw,72px) 0;text-align:center}
 .about img{width:150px;height:auto;margin-bottom:12px}
 .about h2{font:800 clamp(24px,3.5vw,34px)/1.2 Tajawal,sans-serif;margin:0 0 10px}
 .about p{color:var(--mute);max-width:36em;margin:0 auto 22px}
-footer{border-top:1px solid var(--line);padding:40px 0 24px;color:var(--mute);background:var(--bg2)}
+footer{border-top:1px solid var(--line);padding:40px 0 24px;color:var(--mute);background:#fff}
 .ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 footer h4{color:var(--rose);margin:0 0 10px;font-size:16px}
 footer p{margin:4px 0}
@@ -84,14 +84,14 @@ footer a:hover{color:var(--rose)}
 .copy{text-align:center;font-size:13px;margin-top:28px}
 .fab{position:fixed;bottom:20px;left:20px;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px #0006;z-index:15}
 .fab svg{width:28px;height:28px}
-.veil{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+.veil{position:fixed;inset:0;background:rgba(59,35,40,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--bg);border-inline-end:1px solid var(--line);z-index:31;transform:translateX(-105%);transition:transform .35s;display:flex;flex-direction:column}
 .open .veil{opacity:1;pointer-events:auto}.open .drawer{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dh h2{margin:0;font-size:24px;font-weight:800}
 .db{overflow-y:auto;padding:16px 20px;flex:1}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.item img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.item img{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
 .item h4{margin:0;font-size:14px;line-height:1.35}
 .qty{display:flex;align-items:center;gap:4px;margin-top:6px}
 .qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}
@@ -100,14 +100,14 @@ footer a:hover{color:var(--rose)}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 form{display:grid;gap:12px;margin-top:18px}
 label{display:grid;gap:4px;font-size:14px;font-weight:500}
-input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding-top:12px;border-top:1px solid var(--line)}
 .total span:last-child{color:var(--gold)}
 .note{font-size:13px;color:var(--mute);margin:0}
 .wa{background:var(--wa);color:#fff;width:100%}
-.err{color:#ff9fb5;font-size:13px;min-height:1em;margin:0}
-.toast{position:fixed;bottom:90px;right:50%;transform:translate(50%,20px);background:var(--rose);color:#2a1418;padding:10px 20px;border-radius:999px;font-weight:800;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.err{color:#c0304f;font-size:13px;min-height:1em;margin:0}
+.toast{position:fixed;bottom:90px;right:50%;transform:translate(50%,20px);background:var(--rose);color:#fff;padding:10px 20px;border-radius:999px;font-weight:800;opacity:0;transition:.3s;z-index:40;pointer-events:none}
 .toast.on{opacity:1;transform:translate(50%,0)}
 @media(max-width:860px){nav{display:none}}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr;text-align:center}.logoBig{order:-1}.logoBig img{width:min(260px,70%)}.hero p{margin-inline:auto}.cta{justify-content:center}.ft{grid-template-columns:1fr;text-align:center}.ft .brand{justify-content:center}}
@@ -118,7 +118,7 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 <body>
 <div class="top">توصيل لجميع المحافظات • الدفع عند الاستلام • اطلبي بسهولة عبر واتساب</div>
 <header><div class="wrap hd">
-  <a class="brand" href="#" aria-label="روزليا Ruzlia Beauty"><img src="img/emblem.png" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a>
+  <a class="brand" href="#" aria-label="روزليا Ruzlia Beauty"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a>
   <nav aria-label="الأقسام">
     <a href="#shop" data-go="عطور">العطور</a><a href="#shop" data-go="مكياج">المكياج</a><a href="#shop" data-go="عناية بالبشرة">العناية بالبشرة</a><a href="#about">من نحن</a>
   </nav>
@@ -136,7 +136,7 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
     <p>عطور، مكياج، وعناية بالبشرة من ماركات أصلية مختارة بعناية. اطلبي من البيت والتوصيل لباب بيتك.</p>
     <div class="cta"><a class="btn" href="#shop">تسوقي الآن</a><a class="btn ghost" href="https://wa.me/962781394564">اسألينا على واتساب</a></div>
   </div>
-  <div class="logoBig"><img src="img/logo.png" alt="شعار روزليا Ruzlia Beauty" width="529" height="560"></div>
+  <div class="logoBig"><img src="img/logo.webp" alt="شعار روزليا Ruzlia Beauty" width="686" height="726"></div>
 </div></section>
 
 <div class="promise">
@@ -151,7 +151,7 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 </section>
 
 <section class="about" id="about"><div class="wrap">
-  <img src="img/emblem.png" alt="">
+  <img src="img/emblem.webp" alt="">
   <h2>زورينا في إربد</h2>
   <p>روزليا محل مكياج وعناية في قلب إربد، شارع الملك طلال. بتلاقي عنا ماركات أصلية بأسعار حلوة، وإذا ما بتقدري تيجي، منوصلك لباب البيت بكل المحافظات.</p>
   <div class="cta" style="justify-content:center"><a class="btn ghost" href="https://www.instagram.com/rozlia.beauty/">تابعينا على إنستغرام</a></div>
@@ -160,7 +160,7 @@ input,textarea{font:16px Tajawal,sans-serif;padding:11px 14px;border-radius:12px
 
 <footer><div class="wrap">
   <div class="ft">
-    <div><a class="brand" href="#" style="justify-content:inherit"><img src="img/emblem.png" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a><p style="margin-top:12px">وجهتك للجمال والعناية. منتجات أصلية بأسعار حلوة.</p></div>
+    <div><a class="brand" href="#" style="justify-content:inherit"><img src="img/emblem.webp" alt=""><span><b>RUZLIA</b><i>BEAUTY</i></span></a><p style="margin-top:12px">وجهتك للجمال والعناية. منتجات أصلية بأسعار حلوة.</p></div>
     <div><h4>العنوان</h4><p>إربد، شارع الملك طلال</p><p>هاتف: <span dir="ltr">078 139 4564</span></p></div>
     <div><h4>تواصلي معنا</h4><p><a href="https://wa.me/962781394564">واتساب: <span dir="ltr">+962 7 8139 4564</span></a></p><p><a href="https://www.instagram.com/rozlia.beauty/">إنستغرام: <span dir="ltr">@rozlia.beauty</span></a></p></div>
   </div>
