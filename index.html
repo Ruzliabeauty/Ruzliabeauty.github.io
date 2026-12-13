@@ -136,6 +136,7 @@ nav a:hover{color:var(--rose)}
 .lbp{right:14px}.lbnx{left:14px}
 [dir=ltr] .lbp{right:auto;left:14px}[dir=ltr] .lbnx{left:auto;right:14px}
 .cb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tn{font-size:15px;font-weight:800;color:var(--ink);line-height:1.4;margin-top:-2px}
 .cat{font-size:13px;color:var(--rose);font-weight:700}
 .card h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
 .card p{margin:0;color:var(--mute);font-size:14px;flex:1}
@@ -448,6 +449,41 @@ const P=[
  {id:'scrub',n:'Clean & Clear Daily Scrub',c:'skin',pr:5,imgs:['img/scrub.jpg'],d:{ar:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.',tr:'Salisilik asit ve doğal peeling tanecikleriyle günlük peeling; cildi temizler, siyah nokta görünümünü azaltır.'}},
  {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'skin',pr:5,imgs:['img/micellar.jpg'],d:{ar:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.',tr:'Makyajı temizler, cildi durulama gerektirmeden nazikçe arındırır; hassas ciltlere bile uygundur.'}}
 ];
+const TN={
+ 'yara':['عطر يارا من لطافة','Lattafa Yara parfüm'],
+ 'fl-concealer':['كونسيلر سائل لتغطية الهالات والعيوب','Likit kapatıcı'],
+ 'fl-compact':['بودرة مضغوطة للوجه','Sıkıştırılmış pudra'],
+ 'fl-loose':['بودرة سائبة لتثبيت المكياج','Toz pudra'],
+ 'fl-blush':['أحمر خدود (بلاشر)','Allık'],
+ 'fl-lipstick':['أحمر شفاه (روج)','Ruj'],
+ 'fl-lipliner':['قلم تحديد شفاه مقاوم للماء','Suya dayanıklı dudak kalemi'],
+ 'fixing':['بخاخ تثبيت المكياج','Makyaj sabitleme spreyi'],
+ 'gabrini-fixing':['بخاخ تثبيت المكياج بدون غاز','Gazsız makyaj sabitleme spreyi'],
+ 'lo-panorama-black':['ماسكارا لوريال بانوراما للكثافة، علبة سوداء','L’Oréal Panorama hacim maskarası, siyah'],
+ 'lo-panorama-gold':['ماسكارا لوريال بانوراما للكثافة، علبة ذهبية','L’Oréal Panorama hacim maskarası, altın'],
+ 'mb-skyhigh':['ماسكارا ميبيلين سكاي هاي للتطويل','Maybelline Sky High uzatıcı maskara'],
+ 'mb-falsies':['ماسكارا ميبيلين لرفع الرموش','Maybelline kirpik kaldırıcı maskara'],
+ 'rm-flex':['ماسكارا ريميل للكثافة','Rimmel hacim maskarası'],
+ 'rm-volumeflash':['ماسكارا ريميل للكثافة الفورية','Rimmel anında hacim maskarası'],
+ 'lp-false':['ماسكارا إيسنس بتأثير الرموش الصناعية','Essence takma kirpik etkili maskara'],
+ 'lp-waterproof':['ماسكارا إيسنس مقاومة للماء','Essence suya dayanıklı maskara'],
+ 'lp-curl':['ماسكارا إيسنس للكثافة والانحناءة','Essence hacim ve kıvrım maskarası'],
+ 'lp-sculpted':['ماسكارا إيسنس لكثافة مرتبة','Essence şekillendirici hacim maskarası'],
+ 'mascara':['ماسكارا إيسنس للكثافة','Essence hacim maskarası'],
+ 'es-crazy-wp':['ماسكارا إيسنس للكثافة، مقاومة للماء','Essence suya dayanıklı hacim maskarası'],
+ 'ilove-volume':['ماسكارا إيسنس للحجم','Essence hacim maskarası'],
+ 'false-lashes':['ماسكارا إيسنس للكثافة والانحناءة','Essence hacim ve kıvrım maskarası'],
+ 'es-lwl':['ماسكارا إيسنس للتطويل والكثافة','Essence uzatıcı ve hacim maskarası'],
+ 'gr-miracle':['ماسكارا جولدن روز سوداء للكثافة والطول','Golden Rose siyah hacim maskarası'],
+ 'gr-maxim':['ماسكارا جولدن روز لرفع الرموش','Golden Rose kirpik kaldırıcı maskara'],
+ 'gr-city':['ماسكارا جولدن روز للكثافة والانحناءة','Golden Rose hacim ve kıvrım maskarası'],
+ 'fl-mascara':['ماسكارا فلورمار للكثافة','Flormar hacim maskarası'],
+ 'leopard':['ماسكارا ذهبية بنقشة النمر','Altın leopar desenli maskara'],
+ 'micellar':['ماء ميسيلار لإزالة المكياج','Makyaj temizleme misel suyu'],
+ 'fanus-face':['غسول رغوة للوجه','Köpük yüz temizleyici'],
+ 'fanus-intimate':['غسول رغوة للمناطق الحساسة','Hassas bölge temizleme köpüğü'],
+ 'scrub':['مقشر يومي للوجه','Günlük yüz peelingi']
+};
 const cats=['all','perf','makeup','mascara','skin'];
 const V='?v=13';
 const ORDER=['yara','fl-concealer','fl-compact','fl-loose','fl-blush','fl-lipstick','fl-lipliner','fixing','gabrini-fixing','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','fl-mascara','leopard','micellar','fanus-face','fanus-intimate','scrub'];
@@ -498,7 +534,7 @@ function grid(){
     const g=p.imgs.length>1?`<div class="gal"><div class="gs">${p.imgs.map((u,i)=>`<img src="${u}" alt="${esc(p.n)} ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${p.imgs.map((u,i)=>`<button type="button" class="dot" data-gi="${i}" aria-label="${esc(t('photo'))} ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>`:`<img src="${p.imgs[0]}" alt="${esc(p.n)}" loading="lazy">`;
     const buy=p.pr==null?`<span class="price soon">${esc(t('soon'))}</span><a class="add ask" href="https://wa.me/${WA}?text=${encodeURIComponent((lang==='tr'?'Merhaba, fiyatı nedir: ':'مرحبا، بدي أعرف سعر: ')+p.n)}">${esc(t('ask'))}</a>`:`<span class="price">${money(p.pr)}</span><button class="add" data-add="${p.id}">${esc(t('add'))}</button>`;
     const shSel=p.sh?`<label class="shsel"><span class="sr">${esc(t('shade'))}</span><select id="sh-${p.id}"><option value="">${esc(t(p.pick||'pickShade'))}</option>${p.sh.map(x=>`<option value="${esc(x)}"${p.rec&&p.rec.v===x?' selected':''}>${esc(shLabel(x))}${p.rec&&p.rec.v===x?(p.rec.k==='trendTxt'?' ✨':' ♡'):''}</option>`).join('')}</select></label>${p.rec?`<p class="recn">${p.rec.k==='trendTxt'?'✨':'♡'} ${esc(t(p.rec.k==='trendTxt'?'trendNote':'recNote'))} <b>${esc(p.rec.v)}</b></p>`:''}`:'';
-    return `<article class="card"><div class="ph" data-zoom="${p.id}">${g}${p.badge?`<span class="badge2">${esc(t(p.badge))}</span>`:''}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p>${esc(p.d[lang])}</p>${shSel}<div class="row">${buy}</div></div></article>`}).join('');
+    return `<article class="card"><div class="ph" data-zoom="${p.id}">${g}${p.badge?`<span class="badge2">${esc(t(p.badge))}</span>`:''}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3>${TN[p.id]?`<span class="tn">${esc(TN[p.id][lang==="tr"?1:0])}</span>`:''}<p>${esc(p.d[lang])}</p>${shSel}<div class="row">${buy}</div></div></article>`}).join('');
   document.querySelectorAll('.gs').forEach(gs=>gs.addEventListener('scroll',()=>{const i=Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth);gs.nextElementSibling.querySelectorAll('.dot').forEach((d,j)=>d.toggleAttribute('aria-current',j===i))},{passive:true}));
 }
 function renderCart(){
