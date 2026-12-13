@@ -442,12 +442,14 @@ const P=[
  {id:'rm-flex',n:'Rimmel Scandaleyes Flex Mascara',c:'mascara',pr:4,imgs:['img/rm-flex.jpg'],d:{ar:'ماسكارا ريميل بفرشاة مرنة، بتوصل لكل رمش وبتعطي كثافة جريئة.',tr:'Esnek fırçalı Rimmel maskara; her kirpiğe ulaşır, cesur bir hacim verir.'}},
  {id:'rm-volumeflash',n:'Rimmel Scandaleyes Volume Flash Mascara',c:'mascara',pr:4,imgs:['img/rm-volumeflash.jpg'],d:{ar:'كثافة فورية من أول لمسة، لرموش سودا وممتلئة.',tr:'İlk dokunuşta anında hacim; siyah ve dolgun kirpikler.'}},
  {id:'fl-mascara',n:'Flormar Volume Up Mascara',c:'mascara',pr:9.5,imgs:['img/mascara-1.jpg','img/mascara-2.jpg'],d:{ar:'ماسكارا بلون أسود غني، بتعطي رموشك كثافة وانحناءة واضحة.',tr:'Zengin siyah pigmentli maskara; kirpiklere hacim ve belirgin bir kıvrım kazandırır.'}},
+ {id:'fanus-face',n:'Fanus Foaming Facial Cleanser 200 ml',c:'skin',pr:4.5,imgs:['img/fanus-face.jpg'],d:{ar:'غسول رغوة للوجه بخلاصة الألوفيرا، بينظف بعمق وبيرطب البشرة، خالي من الكحول ولطيف للاستعمال اليومي.',tr:'Aloe vera özlü köpük yüz temizleyici; derinlemesine temizler ve nemlendirir, alkolsüz, günlük kullanıma uygun.'}},
+ {id:'fanus-intimate',n:'Fanus Intimate Wash Foam 200 ml',c:'skin',pr:4.5,imgs:['img/fanus-intimate.jpg'],d:{ar:'غسول رغوة للمناطق الحساسة بالجليسرين وخلاصة البابونج، لطيف ومختبر جلدياً، بيعطي نظافة وانتعاش.',tr:'Gliserin ve papatya özlü hassas bölge temizleme köpüğü; nazik, dermatolojik olarak test edilmiş, temizlik ve ferahlık verir.'}},
  {id:'scrub',n:'Clean & Clear Daily Scrub',c:'skin',pr:5,imgs:['img/scrub.jpg'],d:{ar:'مقشر يومي بحمض الساليسيليك ومقشرات طبيعية، ينظف البشرة ويقلل ظهور الرؤوس السوداء.',tr:'Salisilik asit ve doğal peeling tanecikleriyle günlük peeling; cildi temizler, siyah nokta görünümünü azaltır.'}},
  {id:'micellar',n:'Garnier Micellar Cleansing Water',c:'skin',pr:5,imgs:['img/micellar.jpg'],d:{ar:'يزيل المكياج وينظف البشرة بلطف بدون شطف، ومناسب حتى للبشرة الحساسة.',tr:'Makyajı temizler, cildi durulama gerektirmeden nazikçe arındırır; hassas ciltlere bile uygundur.'}}
 ];
 const cats=['all','perf','makeup','mascara','skin'];
-const V='?v=12';
-const ORDER=['yara','fl-concealer','fl-compact','fl-loose','fl-blush','fl-lipstick','fl-lipliner','fixing','gabrini-fixing','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','fl-mascara','leopard','micellar','scrub'];
+const V='?v=13';
+const ORDER=['yara','fl-concealer','fl-compact','fl-loose','fl-blush','fl-lipstick','fl-lipliner','fixing','gabrini-fixing','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','fl-mascara','leopard','micellar','fanus-face','fanus-intimate','scrub'];
 P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return ca-cb||(ia<0?999:ia)-(ib<0?999:ib)});
 
 P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
