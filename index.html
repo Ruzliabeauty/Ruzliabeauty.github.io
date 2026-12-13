@@ -422,6 +422,7 @@ const P=[
  {id:'fl-lipstick',n:'Flormar Lipstick',c:'makeup',pr:5,sh:['01','002','003','013','015','018','019'],imgs:['img/lipstick.jpg'],d:{ar:'أحمر شفاه بلون نود ناعم ولمعة خفيفة، لإطلالة يومية راقية.',tr:'Günlük şık bir görünüm için hafif parlak, yumuşak nude tonlu ruj.'}},
  {id:'fl-lipliner',n:'Flormar Waterproof Lipliner',c:'makeup',pr:2,sh:['202','203','239','244','245','249'],rec:{v:'244',k:'recTxt'},imgs:['img/lipliner.jpg'],d:{ar:'قلم تحديد شفاه مقاوم للماء، بيرسم الشفاه بدقة وبيثبت طول اليوم.',tr:'Dudakları net çizen, gün boyu kalıcı, suya dayanıklı dudak kalemi.'}},
  {id:'fl-loose',n:'Flormar Loose Powder',c:'makeup',pr:5.5,sh:['001','002','003','شفاف'],imgs:['img/loose-powder.jpg'],d:{ar:'بودرة سائبة ناعمة، بتثبت المكياج وبتخفف اللمعة لبشرة مخملية.',tr:'Makyajı sabitleyen, parlamayı azaltan ince dokulu pudra; kadifemsi bir ten.'}},
+ {id:'nyx-buttermelt',n:'NYX Buttermelt Highlighter',c:'makeup',pr:10,sh:['ليلكي','ذهبي','شامبين'],shi:1,imgs:['img/nyx-lilac.jpg','img/nyx-gold.jpg','img/nyx-champ.jpg'],d:{ar:'هايلايتر من NYX بتركيبة زبدية ناعمة بتذوب على البشرة، بيعطي لمعة مشرقة وإطلالة مضيئة من أول لمسة. متوفر بـ 3 درجات: ليلكي، ذهبي، وشامبين.',tr:'NYX’in tereyağı kıvamında, cilde eriyen ipeksi aydınlatıcısı; ilk dokunuşta ışıltılı, parlak bir görünüm. 3 tonu var: lila, altın ve şampanya.'}},
  {id:'fl-blush',n:'Flormar Baked Blush-On',c:'makeup',pr:5,sh:['040','054'],rec:{v:'040',k:'trendTxt'},imgs:['img/blush.jpg'],d:{ar:'أحمر خدود مخبوز بلون وردي لامع، بيعطي خدودك إشراقة طبيعية.',tr:'Yanaklara doğal bir ışıltı veren, simli pembe fırınlanmış allık.'}},
  {id:'fl-compact',n:'Flormar Compact Powder',c:'makeup',pr:4.5,sh:['89','90','91','95','97','98'],imgs:['img/compact-powder.jpg'],d:{ar:'بودرة مضغوطة عملية للشنطة، بتوحّد لون البشرة وبتعطي لمسة ناعمة.',tr:'Çantada taşınabilen pratik sıkıştırılmış pudra; ten tonunu eşitler, yumuşak bir bitiş verir.'}},
  {id:'mascara',n:'Essence I Love Extreme Mascara',c:'mascara',pr:3,imgs:['img/mascara.jpg'],d:{ar:'رموش أكثف وأكثر امتلاءً من أول لمسة، لمظهر جريء وحجم لافت.',tr:'İlk dokunuşta daha yoğun ve dolgun kirpikler; cesur bir görünüm, dikkat çeken hacim.'}},
@@ -485,8 +486,8 @@ const TN={
  'scrub':['مقشر يومي للوجه','Günlük yüz peelingi']
 };
 const cats=['all','perf','makeup','mascara','skin'];
-const V='?v=13';
-const ORDER=['yara','fl-concealer','fl-compact','fl-loose','fl-blush','fl-lipstick','fl-lipliner','fixing','gabrini-fixing','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','fl-mascara','leopard','micellar','fanus-face','fanus-intimate','scrub'];
+const V='?v=14';
+const ORDER=['yara','fl-concealer','fl-compact','fl-loose','fl-blush','nyx-buttermelt','fl-lipstick','fl-lipliner','fixing','gabrini-fixing','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','fl-mascara','leopard','micellar','fanus-face','fanus-intimate','scrub'];
 P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return ca-cb||(ia<0?999:ia)-(ib<0?999:ib)});
 
 P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
@@ -510,7 +511,7 @@ function loadRate(){
 }
 try{cart=JSON.parse(localStorage.getItem('ruzliaCart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ruzliaCart',JSON.stringify(cart))}catch(e){}};
-const SHW={'شفاف':'Şeffaf','مات':'Mat (Matte)','عادي':'Normal'};
+const SHW={'ليلكي':'Lila','ذهبي':'Altın','شامبين':'Şampanya','شفاف':'Şeffaf','مات':'Mat (Matte)','عادي':'Normal'};
 const shLabel=x=>SHW[x]?(lang==='tr'?SHW[x]:(x==='مات'?'مات (Matte)':x)):(/^\d+$/.test(x)?t('shade')+' '+x:x);
 const pk=k=>{const [id,sh]=k.split('|');return {p:P.find(x=>x.id===id),sh}};
 const live=()=>Object.keys(cart).filter(k=>{const {p,sh}=pk(k);return p&&p.pr!=null&&cart[k]>0&&(!p.sh||p.sh.includes(sh))});
@@ -579,6 +580,7 @@ let lbX=null;$('lb').addEventListener('touchstart',e=>{lbX=e.touches[0].clientX}
 document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(1);if(e.key==='ArrowRight')lbStep(-1)});
 document.addEventListener('change',e=>{const sel=e.target.closest('.shsel select');if(!sel)return;const p=P.find(x=>'sh-'+x.id===sel.id);if(!p||!p.vimg||!(sel.value in p.vimg))return;const gs=sel.closest('.card').querySelector('.gs');if(!gs)return;const w=gs.clientWidth*p.vimg[sel.value];gs.scrollTo({left:document.documentElement.dir==='rtl'?-w:w,behavior:'smooth'})});
 $('langBtn').onclick=()=>setLang(lang==='tr'?'ar':'tr');
+document.addEventListener('change',e=>{const sel=e.target;if(!sel.id||!sel.id.startsWith('sh-'))return;const p=P.find(x=>'sh-'+x.id===sel.id);if(!p||!p.shi)return;const i=p.sh.indexOf(sel.value);if(i<0)return;const g=sel.closest('.card')&&sel.closest('.card').querySelector('.gal .gs');if(!g)return;const w=g.clientWidth*i;g.scrollTo({left:document.documentElement.dir==='rtl'?-w:w,behavior:'smooth'})});
 $('pUse').onchange=renderCart;$('pFirst').onchange=renderCart;
 $('cartBtn').onclick=()=>openCart(true);
 $('cbar').onclick=()=>openCart(true);
