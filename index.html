@@ -148,7 +148,11 @@ nav a:hover{color:var(--rose)}
 .tn{font-size:15px;font-weight:800;color:var(--ink);line-height:1.4;margin-top:-2px}
 .cat{font-size:13px;color:var(--rose);font-weight:700}
 .card h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
-.card p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.card .cb>p.ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .cb>p.ds.open{display:block;-webkit-line-clamp:unset}
+.more{align-self:flex-start;background:none;border:0;padding:2px 0 4px;margin-top:-2px;color:var(--rose);font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:28px}
+.cb .row{margin-top:auto}
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:6px}
 .price{font-weight:800;font-size:20px;white-space:nowrap;color:var(--gold)}
 .add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;white-space:nowrap}
@@ -420,8 +424,8 @@ const TR={
  lName:'Ad Soyad *',lPhone:'Telefon Numarası *',lCity:'Şehir',lAddr:'Adres',lNotes:'Notlar',send:'Siparişi WhatsApp’tan Gönder',fTitle:'Sipariş Bilgileri',pName:'Adını buraya yaz',pPhone:'Örnek: 07XXXXXXXX',pAddr:'Adres detayı (mahalle, sokak, bina no)',hAddr:'Örnek: El-Husn Mahallesi, Üniversite Caddesi, Bina 12, 2. kat',pNotes:'Siparişle ilgili notların (isteğe bağlı)'
 };
 const D={
- ar:{all:'الكل',perf:'عطور',makeup:'مكياج',mascara:'ماسكارا',skin:'عناية بالبشرة',hair:'عناية بالشعر',tools:'أدوات التجميل',offers:'العروض 🔥',soonT:'قريباً ✨',soonD:'منتجات هالقسم جاية قريب جداً. تابعينا على إنستغرام أو راسلينا على واتساب لتعرفي أول بأول.',soonWa:'راسلينا على واتساب',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',errPhone:'رقم الهاتف غير صحيح، اكتبيه متل 07XXXXXXXX.',pickCity:'اختاري المدينة',view:'عرض السلة',soon:'السعر قريباً',earn:'هالطلب بيربحك {n} نقطة',noUse:'ما بدي أستخدم نقاط هالمرة',use50:'استخدمي 50 نقطة: خصم 2 د.أ',use100:'استخدمي 100 نقطة: خصم 5 د.أ',hr:'⭐ تقييمها عالي',shade:'درجة',pickShade:'اختاري الدرجة',recTxt:'ننصحك فيها ♡',pickType:'اختاري النوع',trendTxt:'الترند ✨ ننصحك فيها',recNote:'ننصحك بدرجة',trendNote:'الترند هالفترة درجة',close:'إغلاق',ask:'اسألي عن السعر',photo:'صورة',cur:' د.أ',fx:''},
- tr:{all:'Tümü',perf:'Parfüm',makeup:'Makyaj',mascara:'Maskara',skin:'Cilt Bakımı',hair:'Saç Bakımı',tools:'Güzellik Aletleri',offers:'Fırsatlar 🔥',soonT:'Çok yakında ✨',soonD:'Bu bölümün ürünleri çok yakında burada. Haberdar olmak için bizi Instagram’da takip et veya WhatsApp’tan yaz.',soonWa:'WhatsApp’tan yaz',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',errPhone:'Telefon numarası geçersiz, 07XXXXXXXX şeklinde yaz.',pickCity:'Şehir seç',view:'Sepeti Gör',soon:'Fiyat yakında',earn:'Bu sipariş sana {n} puan kazandırır',noUse:'Bu sefer puan kullanmayacağım',use50:'50 puan kullan: 2 JD indirim',use100:'100 puan kullan: 5 JD indirim',hr:'⭐ Yüksek puanlı',shade:'Ton',pickShade:'Ton seç',recTxt:'Önerimiz ♡',pickType:'Tür seç',trendTxt:'Trend ✨ Önerimiz',recNote:'Önerdiğimiz ton:',trendNote:'Şu anın trend tonu:',close:'Kapat',ask:'Fiyatı Sor',photo:'Fotoğraf',cur:' ₺',fx:'Fiyatlar güncel kura göre Türk lirası olarak gösterilir; ödeme Ürdün dinarı (JD) ile yapılır.'}
+ ar:{more:'اقرئي المزيد ▾',less:'إخفاء ▴',all:'الكل',perf:'عطور',makeup:'مكياج',mascara:'ماسكارا',skin:'عناية بالبشرة',hair:'عناية بالشعر',tools:'أدوات التجميل',offers:'العروض 🔥',soonT:'قريباً ✨',soonD:'منتجات هالقسم جاية قريب جداً. تابعينا على إنستغرام أو راسلينا على واتساب لتعرفي أول بأول.',soonWa:'راسلينا على واتساب',add:'أضيفي للسلة',added:'تمت الإضافة إلى السلة',empty:'السلة فاضية. أضيفي منتجاتك المفضلة.',rm:'حذف',inc:'زيادة',dec:'إنقاص',err:'الرجاء تعبئة الاسم ورقم الهاتف.',errPhone:'رقم الهاتف غير صحيح، اكتبيه متل 07XXXXXXXX.',pickCity:'اختاري المدينة',view:'عرض السلة',soon:'السعر قريباً',earn:'هالطلب بيربحك {n} نقطة',noUse:'ما بدي أستخدم نقاط هالمرة',use50:'استخدمي 50 نقطة: خصم 2 د.أ',use100:'استخدمي 100 نقطة: خصم 5 د.أ',hr:'⭐ تقييمها عالي',shade:'درجة',pickShade:'اختاري الدرجة',recTxt:'ننصحك فيها ♡',pickType:'اختاري النوع',trendTxt:'الترند ✨ ننصحك فيها',recNote:'ننصحك بدرجة',trendNote:'الترند هالفترة درجة',close:'إغلاق',ask:'اسألي عن السعر',photo:'صورة',cur:' د.أ',fx:''},
+ tr:{more:'Devamını oku ▾',less:'Gizle ▴',all:'Tümü',perf:'Parfüm',makeup:'Makyaj',mascara:'Maskara',skin:'Cilt Bakımı',hair:'Saç Bakımı',tools:'Güzellik Aletleri',offers:'Fırsatlar 🔥',soonT:'Çok yakında ✨',soonD:'Bu bölümün ürünleri çok yakında burada. Haberdar olmak için bizi Instagram’da takip et veya WhatsApp’tan yaz.',soonWa:'WhatsApp’tan yaz',add:'Sepete Ekle',added:'Sepete eklendi',empty:'Sepetin boş. Favori ürünlerini ekle.',rm:'Sil',inc:'Artır',dec:'Azalt',err:'Lütfen ad ve telefon numaranı yaz.',errPhone:'Telefon numarası geçersiz, 07XXXXXXXX şeklinde yaz.',pickCity:'Şehir seç',view:'Sepeti Gör',soon:'Fiyat yakında',earn:'Bu sipariş sana {n} puan kazandırır',noUse:'Bu sefer puan kullanmayacağım',use50:'50 puan kullan: 2 JD indirim',use100:'100 puan kullan: 5 JD indirim',hr:'⭐ Yüksek puanlı',shade:'Ton',pickShade:'Ton seç',recTxt:'Önerimiz ♡',pickType:'Tür seç',trendTxt:'Trend ✨ Önerimiz',recNote:'Önerdiğimiz ton:',trendNote:'Şu anın trend tonu:',close:'Kapat',ask:'Fiyatı Sor',photo:'Fotoğraf',cur:' ₺',fx:'Fiyatlar güncel kura göre Türk lirası olarak gösterilir; ödeme Ürdün dinarı (JD) ile yapılır.'}
 };
 const P=[
  {id:'yara',n:'Lattafa Yara Eau de Parfum',c:'perf',pr:10,imgs:['img/yara.jpg'],d:{ar:'لمسة من الأنوثة والجاذبية في كل رشة، لإطلالة أنيقة ورائحة لا تُنسى.',tr:'Her sıkışta kadınsılık ve çekicilik; şık bir görünüm ve unutulmaz bir koku.'}},
@@ -499,7 +503,7 @@ const TN={
  'scrub':['مقشر يومي للوجه','Günlük yüz peelingi']
 };
 const cats=['all','makeup','perf','skin','hair','tools','offers'];
-const V='?v=19';
+const V='?v=20';
 const ORDER=['fl-concealer','fl-compact','fl-loose','fl-blush','fl-lipstick','fl-lipliner','fl-mascara','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','leopard','nyx-buttermelt','fixing','gabrini-fixing','yara','collagen-spf','yara-spf','disaar-spf','cliven-spf','micellar','fanus-face','scrub','fanus-intimate'];
 P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return (ia<0?999:ia)-(ib<0?999:ib)});
 
@@ -542,6 +546,8 @@ function setLang(l){
   cities();chips();grid();renderCart();
 }
 function chips(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${esc(t(c))}</button>`).join('')}
+function fitMore(){requestAnimationFrame(()=>document.querySelectorAll('#grid .ds').forEach(d=>{if(d.classList.contains('open'))return;const b=d.nextElementSibling;if(b)b.hidden=d.scrollHeight<=d.clientHeight+2}))}
+addEventListener('resize',()=>fitMore());
 function grid(){
   const list=P.filter(p=>cat==='all'||(cat==='offers'?p.was:p.c===cat));
   if(!list.length){$('grid').innerHTML=`<div class="soonbox"><div class="si">♡</div><h3>${esc(t('soonT'))}</h3><p>${esc(t('soonD'))}</p><div class="sb"><a class="add" href="https://wa.me/${WA}">${esc(t('soonWa'))}</a><a class="add ghost" href="https://www.instagram.com/rozlia.beauty/">Instagram</a></div></div>`;return}
@@ -549,8 +555,9 @@ function grid(){
     const g=p.imgs.length>1?`<div class="gal"><div class="gs">${p.imgs.map((u,i)=>`<img src="${u}" alt="${esc(p.n)} ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${p.imgs.map((u,i)=>`<button type="button" class="dot" data-gi="${i}" aria-label="${esc(t('photo'))} ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>`:`<img src="${p.imgs[0]}" alt="${esc(p.n)}" loading="lazy">`;
     const buy=p.pr==null?`<span class="price soon">${esc(t('soon'))}</span><a class="add ask" href="https://wa.me/${WA}?text=${encodeURIComponent((lang==='tr'?'Merhaba, fiyatı nedir: ':'مرحبا، بدي أعرف سعر: ')+p.n)}">${esc(t('ask'))}</a>`:`<span class="price">${p.was?`<s class="was">${money(p.was)}</s> `:''}${money(p.pr)}</span><button class="add" data-add="${p.id}">${esc(t('add'))}</button>`;
     const shSel=p.sh?`<label class="shsel"><span class="sr">${esc(t('shade'))}</span><select id="sh-${p.id}"><option value="">${esc(t(p.pick||'pickShade'))}</option>${p.sh.map(x=>`<option value="${esc(x)}"${p.rec&&p.rec.v===x?' selected':''}>${esc(shLabel(x))}${p.rec&&p.rec.v===x?(p.rec.k==='trendTxt'?' ✨':' ♡'):''}</option>`).join('')}</select></label>${p.rec?`<p class="recn">${p.rec.k==='trendTxt'?'✨':'♡'} ${esc(t(p.rec.k==='trendTxt'?'trendNote':'recNote'))} <b>${esc(p.rec.v)}</b></p>`:''}`:'';
-    return `<article class="card"><div class="ph" data-zoom="${p.id}">${g}${p.badge?`<span class="badge2">${esc(t(p.badge))}</span>`:''}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p>${esc(p.d[lang])}</p>${shSel}<div class="row">${buy}</div></div></article>`}).join('');
+    return `<article class="card"><div class="ph" data-zoom="${p.id}">${g}${p.badge?`<span class="badge2">${esc(t(p.badge))}</span>`:''}</div><div class="cb"><span class="cat">${esc(t(p.c))}</span><h3 dir="ltr" style="text-align:start">${esc(p.n)}</h3><p class="ds" id="ds-${p.id}">${esc(p.d[lang])}</p><button type="button" class="more" data-more="${p.id}" aria-expanded="false" aria-controls="ds-${p.id}">${esc(t('more'))}</button>${shSel}<div class="row">${buy}</div></div></article>`}).join('');
   document.querySelectorAll('.gs').forEach(gs=>gs.addEventListener('scroll',()=>{const i=Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth);gs.nextElementSibling.querySelectorAll('.dot').forEach((d,j)=>d.toggleAttribute('aria-current',j===i))},{passive:true}));
+  fitMore()
 }
 function renderCart(){
   const ids=live();
@@ -576,6 +583,7 @@ const openCart=o=>document.body.classList.toggle('open',o);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;
   if(b.dataset.gi!=null){const gs=b.closest('.gal').querySelector('.gs');const w=gs.clientWidth*Number(b.dataset.gi);gs.scrollTo({left:document.documentElement.dir==='rtl'?-w:w,behavior:'smooth'})}
+  else if(b.dataset.more){const d=document.getElementById('ds-'+b.dataset.more);const o=d.classList.toggle('open');b.textContent=t(o?'less':'more');b.setAttribute('aria-expanded',o)}
   else if(b.dataset.c){cat=b.dataset.c;chips();grid()}
   else if(b.dataset.go){cat=b.dataset.go;chips();grid()}
   else if(b.dataset.add){const p=P.find(x=>x.id===b.dataset.add);let key=p.id;if(p.sh){const sel=document.getElementById('sh-'+p.id);if(!sel.value){sel.classList.add('need');sel.focus();toast(t(p.pick||'pickShade'));return}sel.classList.remove('need');key=p.id+'|'+sel.value}cart[key]=(cart[key]||0)+1;save();renderCart();toast(t('added'));for(const el of [$('cartBtn'),$('cbar')]){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
