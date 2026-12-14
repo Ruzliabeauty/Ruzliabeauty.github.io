@@ -495,9 +495,9 @@ const TN={
  'scrub':['مقشر يومي للوجه','Günlük yüz peelingi']
 };
 const cats=['all','makeup','perf','skin','hair','tools','offers'];
-const V='?v=16';
-const ORDER=['yara','fl-concealer','fl-compact','fl-loose','fl-blush','nyx-buttermelt','fl-lipstick','fl-lipliner','fixing','gabrini-fixing','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','fl-mascara','leopard','micellar','fanus-face','fanus-intimate','scrub'];
-P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return ca-cb||(ia<0?999:ia)-(ib<0?999:ib)});
+const V='?v=17';
+const ORDER=['fl-concealer','fl-compact','fl-loose','fl-blush','fl-lipstick','fl-lipliner','fl-mascara','lo-panorama-black','lo-panorama-gold','mb-skyhigh','mb-falsies','rm-flex','rm-volumeflash','lp-false','lp-waterproof','lp-curl','lp-sculpted','mascara','es-crazy-wp','ilove-volume','false-lashes','es-lwl','gr-miracle','gr-maxim','gr-city','leopard','nyx-buttermelt','fixing','gabrini-fixing','yara','micellar','fanus-face','scrub','fanus-intimate'];
+P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return (ia<0?999:ia)-(ib<0?999:ib)});
 
 P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
 const CITIES=[['إربد','İrbid'],['عمّان','Amman'],['الزرقاء','Zerka'],['المفرق','Mafrak'],['عجلون','Aclun'],['جرش','Ceraş'],['البلقاء (السلط)','Belka (Salt)'],['مادبا','Medeba'],['الكرك','Kerek'],['الطفيلة','Tafile'],['معان','Maan'],['العقبة','Akabe']];
