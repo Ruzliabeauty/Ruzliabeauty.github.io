@@ -737,7 +737,7 @@ $('form').addEventListener('submit',e=>{
 });
 
 // ===== عرض الإطلاق: حطي وقت البداية (توقيت الأردن) وبيشتغل 48 ساعة لحاله =====
-const PROMO={start:'2026-12-17T01:00:00+03:00',hours:48,pct:15}; // مثال: start:'2026-12-18T20:00:00+03:00'
+const PROMO={start:'2026-12-17T15:28:00+03:00',hours:48,pct:15}; // مثال: start:'2026-12-18T20:00:00+03:00'
 const promoTest=/[?&]promo=test/.test(location.search);
 const promoStart=promoTest?Date.now()-60000:(PROMO.start?Date.parse(PROMO.start):NaN);
 const promoEnd=promoStart+PROMO.hours*3600e3;
