@@ -309,6 +309,7 @@ form .wa{margin-top:6px}
 .dl{display:flex;gap:14px;align-items:center;margin:14px 0 4px;background:#fff;border:2px solid #f0a8c2;border-radius:20px;padding:12px;box-shadow:0 8px 24px rgba(184,51,106,.15)}.dli{position:relative;flex:0 0 38%;max-width:220px;cursor:zoom-in}.dli img{width:100%;border-radius:14px;display:block}.dlo{position:absolute;top:6px;inset-inline-start:6px;background:#e0245e;color:#fff;font-weight:800;border-radius:999px;padding:4px 10px;font-size:15px;direction:ltr}.dlb{flex:1;min-width:0}.dlk{display:inline-block;background:#fff0d6;color:#b55a00;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}.dl h3{font-size:16px;margin:6px 0 4px}.dl p{font-size:13px;color:#6b5560;margin:0 0 6px}.dlp{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.dlp s{color:#999;font-size:15px}.dlp b{color:#b8336a;font-size:24px}.dl .btn{padding:9px 16px;font-size:15px}
 .badge2.offb{background:#e0245e;color:#fff;font-weight:800;font-size:15px}
 .hero{display:none!important}
+#hot{display:none!important}
 </style>
 </head>
 <body>
@@ -338,8 +339,13 @@ form .wa{margin-top:6px}
 
 <section class="pkgs" id="offers"><div class="wrap"><div class="sh"><h2 data-t="pkgH">عروض البكجات 🔥</h2><p class="pkgp" data-t="pkgP">وفّري أكثر لما تاخذي البكج كامل</p></div><div id="pkgs"></div></div></section>
 
-<div class="trust"><div class="wrap"><span class="tn">+120</span><span data-t="trustT">طلب من يوم افتتاح الموقع 17/12 💗 شكراً لثقتكم</span></div></div>
+<div class="trust"><div class="wrap"><span class="tn">+620</span><span data-t="trustT">طلب من يوم افتتاح الموقع 17/12 💗 شكراً لثقتكم</span></div></div>
 <section class="hot" id="hot"><div class="wrap"><div class="sh hsh"><h2 data-t="hotH">✨ اختياراتنا لكِ</h2><p data-t="hotP">منتجات بنحبها وبننصحك فيها</p></div><div class="hrow" id="hrow"></div></div></section>
+
+<section class="wrap shop" id="shop">
+  <div class="sh"><h2 data-t="shopH">تسوقي منتجاتنا</h2><div class="chips" id="chips"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
 
 <section class="feats" aria-label="ليش روزليا"><div class="wrap"><ul class="feat">
   <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 data-t="f1h">أصالة مضمونة 100%</h3><p data-t="f1p">مش أصلي؟ بنرجّعلك فلوسك فوراً!</p></div></li>
@@ -364,11 +370,6 @@ form .wa{margin-top:6px}
     <a class="btn" href="#shop" data-t="gBtn">تسوقي بثقة</a>
   </div>
 </div></section>
-
-<section class="wrap shop" id="shop">
-  <div class="sh"><h2 data-t="shopH">تسوقي منتجاتنا</h2><div class="chips" id="chips"></div></div>
-  <div class="grid" id="grid"></div>
-</section>
 
 <section class="pts" id="points"><div class="wrap">
   <div class="ptsHead"><p class="kick" data-t="ptsKick">برنامج الولاء</p><h2 data-t="ptsH">نقاط روزليا ♡</h2><p class="ptsSub" data-t="ptsSub">كل ما تسوّقتي أكثر، ربحتي أكثر. نقاطك بتتحول لخصم على طلباتك الجاية.</p></div>
@@ -507,7 +508,7 @@ const P=[
  {id:'elf-camoblush',n:'e.l.f. Camo Liquid Blush',c:'makeup',pr:13.5,badge:'pick',hot:1,pick:'pickShade',sh:['أحمر توتي','تيراكوتا','وردي'],shi:1,imgs:['img/elf-camoblush-berry.jpg','img/elf-camoblush-terra.jpg','img/elf-camoblush-rose.jpg','img/elf-camoblush-swatch.jpg'],d:{ar:'بلاشر سائل من e.l.f. Camo، لون غني ومركز من نقطة وحدة، بيندمج بسهولة على الخد ويعطي لمعة طبيعية ناعمة، وثابت طول اليوم. رأسه الإسفنجي بيخلي التطبيق سهل وسريع. متوفر بثلاث ألوان: الأحمر التوتي، التيراكوتا، والوردي.',tr:'e.l.f. Camo likit allık; tek damlayla yoğun pigment, kolay dağılır, doğal ve yumuşak bir ışıltı verir, gün boyu kalıcıdır. Sünger uç ile hızlı ve kolay uygulama. Üç renk: dut kırmızısı, terrakota ve gül pembesi.'}},
  {id:'elf-browlift',n:'e.l.f. Brow Lift Clear 8.8 g',c:'makeup',pr:12,badge:'hr',imgs:['img/elf-browlift.jpg','img/elf-browlift-2.jpg','img/elf-browlift-3.jpg','img/elf-browlift-4.jpg'],d:{ar:'جل حواجب شفاف من e.l.f. Brow Lift، بيرفع الحواجب وبيثبتها بشكل مرتب ومنفوش (Brow Lamination) طول اليوم بدون ما يلزّق أو يقشّر. معزز بالألوفيرا. 8.8 غرام.',tr:'e.l.f. Brow Lift şeffaf kaş jeli; kaşları gün boyu kaldırır ve laminasyon etkisiyle düzgün sabitler, yapışkanlık veya pul pul dökülme yapmaz. Aloe vera içerir. 8,8 g.'}},
  {id:'elf-mascara',hot:1,n:'e.l.f. Mascara',c:'makeup',pr:10,pick:'pickType',sh:['Big Mood','Big Mood Waterproof','Incredi-Curl','Classic Black','Lash It Loud','Lash ’N Roll','Lash XTNDR'],shi:1,imgs:['img/elf-m-bigmood.jpg','img/elf-m-bigmoodwp.jpg','img/elf-m-incredicurl.jpg','img/elf-m-classic.jpg','img/elf-m-lashitloud.jpg','img/elf-m-lashnroll.jpg','img/elf-m-xtndr.jpg'],d:{ar:'ماسكارات e.l.f. الأصلية، اختاري اللي بيناسب رموشك: Big Mood للكثافة والرفعة (والنسخة المقاومة للماء)، Lash XTNDR للطول بتقنية التيوبنج، Lash ’N Roll للرفعة والانحناءة، Incredi-Curl للكيرلي، Lash It Loud للكثافة، والكلاسيكية السودا للاستخدام اليومي.',tr:'Orijinal e.l.f. maskaralar; kirpiklerine uygun olanı seç: hacim ve kaldırma için Big Mood (suya dayanıklı versiyonu da var), tubing teknolojili uzunluk için Lash XTNDR, kaldırma ve kıvrım için Lash ’N Roll, Incredi-Curl, hacim için Lash It Loud ve günlük kullanım için klasik siyah.'}},
- {id:'benefit-badgal',hot:1,n:'Benefit BADgal BANG! Volumizing Mascara 8.5 g',c:'makeup',pr:27,imgs:['img/benefit-badgal.jpg','img/benefit-badgal-2.jpg'],d:{ar:'ماسكارا بينيفت BADgal BANG! الأصلية للكثافة القصوى، بتعطي رموش منفوشة ومرفوعة وطويلة لحد 36 ساعة، بتركيبة خفيفة ما بتثقّل الرموش. 8.5 غرام.',tr:'Orijinal Benefit BADgal BANG! hacim maskarası; 36 saate kadar dolgun, kalkık ve uzun kirpikler, kirpikleri ağırlaştırmayan hafif formül. 8,5 g.'}},
+ {id:'benefit-badgal',out:1,hot:1,n:'Benefit BADgal BANG! Volumizing Mascara 8.5 g',c:'makeup',pr:27,imgs:['img/benefit-badgal.jpg','img/benefit-badgal-2.jpg'],d:{ar:'ماسكارا بينيفت BADgal BANG! الأصلية للكثافة القصوى، بتعطي رموش منفوشة ومرفوعة وطويلة لحد 36 ساعة، بتركيبة خفيفة ما بتثقّل الرموش. 8.5 غرام.',tr:'Orijinal Benefit BADgal BANG! hacim maskarası; 36 saate kadar dolgun, kalkık ve uzun kirpikler, kirpikleri ağırlaştırmayan hafif formül. 8,5 g.'}},
  {id:'gab-primer',n:'Gabrini Photo Finish Foundation Primer',c:'makeup',pr:3,imgs:['img/gab-primer.jpg'],d:{ar:'برايمر (أساس قبل كريم الأساس) من Gabrini، خالي من الزيوت (Oil Free)، بيجهّز البشرة وبينعّمها وبيخفف ظهور المسام، وبيساعد كريم الأساس يثبت لفترة أطول.',tr:'Gabrini makyaj bazı (primer), yağsız. Cildi hazırlar, pürüzsüzleştirir, gözenek görünümünü azaltır ve fondötenin daha uzun kalmasına yardımcı olur.'}},
  {id:'gab-lipmax',n:'Gabrini Lip Maximizer Lipgloss',c:'makeup',pr:2.5,imgs:['img/gab-lipmax.jpg'],d:{ar:'ملمع شفايف جابريني Lip Maximizer لنفخ الشفايف، بيعطيها مظهر ممتلئ وناعم ولامع خلال دقائق، بدون إبر ولا تجميل.',tr:'Gabrini Lip Maximizer dudak dolgunlaştırıcı parlatıcı; dakikalar içinde estetiksiz dolgun, yumuşak ve parlak dudaklar.'}},
  {id:'yara-primer',n:'Romantic Bright Yara Primer',c:'makeup',pr:3,imgs:['img/yara-primer.jpg'],d:{ar:'برايمر يارا من Romantic Bright، بيتحط قبل كريم الأساس عشان ينعّم البشرة ويجهزها ويساعد المكياج يثبت أكثر.',tr:'Romantic Bright Yara primer; fondötenden önce uygulanır, cildi pürüzsüzleştirip hazırlar ve makyajın daha uzun kalmasına yardımcı olur.'}},
@@ -659,9 +660,9 @@ const TN={
  'scrub':['مقشر يومي للوجه','Günlük yüz peelingi']
 };
 const cats=['all','makeup','perf','skin','hair','tools','offers'];
-const V='?v=110';
+const V='?v=111';
 {const _T=/promo=test/.test(location.search),_L=P.filter(p=>_T||!p.at||Date.now()>=Date.parse(p.at));P.length=0;P.push(..._L)}
-const ORDER=['avene-cleanance','khamrah-set','seventeen-timeplus','elf-lipoil','nyx-faceglue','nyx-glue-spray','nyx-matte-spray','milani-matte-spray','fl-blush','benefit-badgal','elf-mascara','fl-compact','lo-infaillible-powder','elf-camoblush','gr-pressed','mb-skyhigh','fl-mascara','fm-tube','gab-lipmax','fl-concealer','fl-lipstick','elf-browlift','lo-panorama-black','emelie-blush','gabrini-fixing','emelie','lp-false','fixing','gab-hd','mascara','elf-softglam','ilove-volume','gab-tube','lo-panorama-gold','lp-sculpted','es-lwl','mb-superstay','bj-healthy','fm-concealer','fl-lipliner','nyx-blush','fl-loose','don-roll','gr-nail','mb-falsies','rm-flex','rm-volumeflash','lp-waterproof','lp-curl','es-crazy-wp','false-lashes','gr-miracle','gr-maxim','gr-city','leopard','nyx-buttermelt','gr-silky','gab-powder','elf-halo','loreal-concealer','elf-camo','gab-primer','elf-primer','yara-primer','gr-primer','yara','yara-candy','como','la-voie','delilah','fakhr-musk','gissah','lattafa-khamrah','rave-now','ma-yourtouch','leonie','leonie-intense','pink-eclipse','collagen-spf','yara-spf','disaar-spf','cliven-spf','micellar','boutique','vaseline-rosy','labello-strawberry','assaf-powder','roseberry-powder','larose-butter','johnsons-200','johnsons-300','armhammer-ultramax','vaseline-glutaglow','lss-large','lss-freesia','rexona-shower','vas-gel-oil','vas-sunlit','vas-cocoa-lotion','vas-glutahya','argan-set','argan-shampoo','argan-conditioner','argan-mask','argan-leavein','argan-serum','vatika-oilrep','pantene-oilrep','elvive-oilrep','jefan-oilbath','sk5-mask','fanus-face','scrub','neutro-blackhead','neutro-deepclean','sence-hydroshock','fanus-intimate'];
+const ORDER=['fl-blush','nyx-glue-spray','nyx-matte-spray','milani-matte-spray','fl-compact','fl-lipstick','avene-cleanance','khamrah-set','seventeen-timeplus','elf-lipoil','nyx-faceglue','benefit-badgal','elf-mascara','lo-infaillible-powder','elf-camoblush','gr-pressed','mb-skyhigh','fl-mascara','fm-tube','gab-lipmax','fl-concealer','elf-browlift','lo-panorama-black','emelie-blush','gabrini-fixing','emelie','lp-false','fixing','gab-hd','mascara','elf-softglam','ilove-volume','gab-tube','lo-panorama-gold','lp-sculpted','es-lwl','mb-superstay','bj-healthy','fm-concealer','fl-lipliner','nyx-blush','fl-loose','don-roll','gr-nail','mb-falsies','rm-flex','rm-volumeflash','lp-waterproof','lp-curl','es-crazy-wp','false-lashes','gr-miracle','gr-maxim','gr-city','leopard','nyx-buttermelt','gr-silky','gab-powder','elf-halo','loreal-concealer','elf-camo','gab-primer','elf-primer','yara-primer','gr-primer','yara','yara-candy','como','la-voie','delilah','fakhr-musk','gissah','lattafa-khamrah','rave-now','ma-yourtouch','leonie','leonie-intense','pink-eclipse','collagen-spf','yara-spf','disaar-spf','cliven-spf','micellar','boutique','vaseline-rosy','labello-strawberry','assaf-powder','roseberry-powder','larose-butter','johnsons-200','johnsons-300','armhammer-ultramax','vaseline-glutaglow','lss-large','lss-freesia','rexona-shower','vas-gel-oil','vas-sunlit','vas-cocoa-lotion','vas-glutahya','argan-set','argan-shampoo','argan-conditioner','argan-mask','argan-leavein','argan-serum','vatika-oilrep','pantene-oilrep','elvive-oilrep','jefan-oilbath','sk5-mask','fanus-face','scrub','neutro-blackhead','neutro-deepclean','sence-hydroshock','fanus-intimate'];
 P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return (ia<0?999:ia)-(ib<0?999:ib)});
 
 P.forEach(p=>p.imgs=p.imgs.map(u=>u+V));
