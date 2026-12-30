@@ -416,7 +416,7 @@ form .wa{margin-top:6px}
     <form id="form" novalidate>
       <div class="tbar"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.4l2-8H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span data-t="total">الإجمالي</span></span><span id="total">0 د.أ</span></div>
       <p class="note" id="fx" hidden></p>
-      <p class="dnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-t="note">رسوم التوصيل بتتحدد عند تأكيد الطلب على واتساب.</span></p>
+      <p class="dnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-t="note">التوصيل لكل المملكة 2 دينار، ومحسوب بالإجمالي.</span></p>
       <div class="pbox">
         <p class="pearn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span id="pEarn"></span></p>
         <label class="chk"><input type="checkbox" id="pFirst"><span data-t="pFirst">هاد أول طلب إلي (+10 نقاط هدية)</span></label>
@@ -468,7 +468,7 @@ const TR={
  follow:'Instagram’da Takip Et',navPts:'Puanlar',ptsKick:'Sadakat programı',ptsH:'Ruzlia Puanları ♡',ptsSub:'Ne kadar çok alışveriş yaparsan, o kadar çok kazanırsın. Puanların sonraki siparişlerinde indirime dönüşür.',p1h:'Kazan',p1p:'Harcadığın her 1 dinar = 1 puan.',p2h:'İlk sipariş hediyesi',p2p:'İlk siparişine 10 puan hediye.',p3h:'2 JD indirim',p3p:'50 puana ulaştığında.',p4h:'5 JD indirim',p4p:'100 puana ulaştığında.',ptsNote:'Puanların telefon numarana bağlıdır ve her siparişin tarihinden itibaren 3 ay geçerlidir. Siparişin teslim edildikten sonra eklenir; kullanmak için sepette indirimi seç.',pFirst:'Bu benim ilk siparişim (+10 hediye puan)',pUseL:'Puanlarını kullan',pDiscL:'Puan indirimi',pNote:'İndirimi uygulamadan önce puan bakiyeni WhatsApp’tan kontrol ediyoruz.',mapBtn:'Haritada Aç',
  ftTag:'Güzellik ve bakım adresin. Uygun fiyatlı orijinal ürünler.',ftAddrH:'Adres',ftAddr:'İrbid, Kral Talal Caddesi',ftPhone:'Telefon:',ftContact:'Bize Ulaş',ftWa:'WhatsApp:',ftIg:'Instagram:',
  copy:'© 2026 Ruzlia Beauty. Tüm hakları saklıdır.',
- total:'Toplam',note:'Teslimat ücreti, sipariş WhatsApp’tan onaylanırken belirlenir.',
+ total:'Toplam',note:'Ürdün geneline teslimat 2 JD, toplama dahildir.',
  lName:'Ad Soyad *',lPhone:'Telefon Numarası *',lCity:'Şehir',lAddr:'Adres',lNotes:'Notlar',send:'Siparişi WhatsApp’tan Gönder',fTitle:'Sipariş Bilgileri',pName:'Adını buraya yaz',pPhone:'Örnek: 07XXXXXXXX',pAddr:'Adres detayı (mahalle, sokak, bina no)',hAddr:'Örnek: El-Husn Mahallesi, Üniversite Caddesi, Bina 12, 2. kat',pNotes:'Siparişle ilgili notların (isteğe bağlı)'
 };
 const D={
@@ -660,7 +660,7 @@ const TN={
  'scrub':['مقشر يومي للوجه','Günlük yüz peelingi']
 };
 const cats=['all','makeup','perf','skin','hair','tools','offers'];
-const V='?v=117';
+const V='?v=118';
 {const _T=/promo=test/.test(location.search),_L=P.filter(p=>_T||!p.at||Date.now()>=Date.parse(p.at));P.length=0;P.push(..._L)}
 const ORDER=['fl-blush','nyx-glue-spray','nyx-matte-spray','milani-matte-spray','fl-compact','fl-lipstick','avene-cleanance','khamrah-set','seventeen-timeplus','elf-lipoil','nyx-faceglue','benefit-badgal','elf-mascara','lo-infaillible-powder','elf-camoblush','gr-pressed','mb-skyhigh','fl-mascara','fm-tube','gab-lipmax','fl-concealer','elf-browlift','lo-panorama-black','emelie-blush','gabrini-fixing','emelie','lp-false','fixing','gab-hd','mascara','elf-softglam','ilove-volume','gab-tube','lo-panorama-gold','lp-sculpted','es-lwl','mb-superstay','bj-healthy','fm-concealer','fl-lipliner','nyx-blush','fl-loose','don-roll','gr-nail','mb-falsies','rm-flex','rm-volumeflash','lp-waterproof','lp-curl','es-crazy-wp','false-lashes','gr-miracle','gr-maxim','gr-city','leopard','nyx-buttermelt','gr-silky','gab-powder','elf-halo','loreal-concealer','elf-camo','gab-primer','elf-primer','yara-primer','gr-primer','yara','yara-candy','como','la-voie','delilah','fakhr-musk','gissah','lattafa-khamrah','rave-now','ma-yourtouch','leonie','leonie-intense','pink-eclipse','collagen-spf','yara-spf','disaar-spf','cliven-spf','micellar','boutique','vaseline-rosy','labello-strawberry','assaf-powder','roseberry-powder','larose-butter','johnsons-200','johnsons-300','armhammer-ultramax','vaseline-glutaglow','lss-large','lss-freesia','rexona-shower','vas-gel-oil','vas-sunlit','vas-cocoa-lotion','vas-glutahya','argan-set','argan-shampoo','argan-conditioner','argan-mask','argan-leavein','argan-serum','vatika-oilrep','pantene-oilrep','elvive-oilrep','jefan-oilbath','sk5-mask','fanus-face','scrub','neutro-blackhead','neutro-deepclean','sence-hydroshock','fanus-intimate'];
 P.sort((a,b)=>{const ia=ORDER.indexOf(a.id),ib=ORDER.indexOf(b.id),ca=cats.indexOf(a.c),cb=cats.indexOf(b.c);return (ia<0?999:ia)-(ib<0?999:ib)});
@@ -722,6 +722,7 @@ function grid(){
   document.querySelectorAll('.gs').forEach(gs=>gs.addEventListener('scroll',()=>{const i=Math.round(Math.abs(gs.scrollLeft)/gs.clientWidth);gs.nextElementSibling.querySelectorAll('.dot').forEach((d,j)=>d.toggleAttribute('aria-current',j===i))},{passive:true}));
   fitMore()
 }
+const DEL=2;
 function renderCart(){
   const ids=live();
   const cnt=ids.reduce((s,k)=>s+cart[k],0),tot=ids.reduce((s,k)=>s+pk(k).p.pr*cart[k],0);
@@ -731,7 +732,7 @@ function renderCart(){
   const xsH=ids.length&&xsl.length?`<div class="xs"><h5>${esc(t('xsH'))}</h5><div class="xsr">${xsl.map(p=>`<div class="xsi"><img src="${p.imgs[0]}" alt=""><span class="xn" dir="ltr">${esc(p.n)}</span><span class="xp">${p.was?`<s>${money(p.was)}</s> `:''}${money(p.pr)}</span><button type="button" class="xa" data-add="${p.id}">+ ${esc(t('add'))}</button></div>`).join('')}</div></div>`:'';
   $('items').innerHTML=(ids.length?'<div class="items">'+ids.map(id=>{const {p,sh}=pk(id);return `<div class="item"><img src="${p.imgs[0]}" alt=""><div><h4 dir="ltr" style="text-align:start">${esc(p.n)}</h4>${sh?`<span class="shd">${esc(shLabel(sh))}</span>`:''}<div class="qrow"><div class="qty"><button type="button" data-q="${id}" data-d="1" aria-label="${esc(t('inc'))}">+</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="-1" aria-label="${esc(t('dec'))}">−</button></div><button type="button" class="rm" data-rm="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t('rm'))}</button></div></div><div class="pchip">${money(p.pr*cart[id])}</div></div>`}).join('')+'</div>':`<p class="empty">${esc(t('empty'))}</p>`)+xsH;
   const PU=$('pUse'),pv=PU.value;PU.innerHTML=[['0','noUse'],['50','use50'],['100','use100']].map(([v,k])=>`<option value="${v}"${(v==='50'&&tot<=2)||(v==='100'&&tot<=5)?' disabled':''}>${esc(t(k))}</option>`).join('');PU.value=pv&&PU.querySelector(`option[value="${pv}"]:not([disabled])`)?pv:'0';
-  const disc=PU.value==='100'?5:PU.value==='50'?2:0,fin=Math.max(0,tot-disc);
+  const disc=PU.value==='100'?5:PU.value==='50'?2:0,fin=Math.max(0,tot-disc)+(ids.length?DEL:0);
   const earned=Math.floor(ids.reduce((s,k)=>{const {p}=pk(k);return s+p.pr*cart[k]*(p.dbl||1)},0)-disc)+($('pFirst').checked?10:0);
   $('pEarn').textContent=t('earn').replace('{n}',Math.max(0,earned));
   $('pDisc').hidden=!disc;$('pDiscV').textContent='-'+money(disc);
@@ -785,10 +786,10 @@ $('form').addEventListener('submit',e=>{
   $('err').textContent='';
   let total=0;
   const lines=live().map(k=>{const {p,sh}=pk(k);total+=p.pr*cart[k];return `• ${p.n}${sh?' ('+(/^\d+$/.test(sh)?'درجة '+sh:sh)+')':''} × ${cart[k]} = ${num(p.pr*cart[k])} د.أ`});
-  const use=Number($('pUse').value),disc=use===100?5:use===50?2:0,fin=Math.max(0,total-disc);
+  const use=Number($('pUse').value),disc=use===100?5:use===50?2:0,fin=Math.max(0,total-disc)+DEL;
   const earned=Math.max(0,Math.floor(live().reduce((s,k)=>{const {p}=pk(k);return s+p.pr*cart[k]*(p.dbl||1)},0)-disc))+($('pFirst').checked?10:0);
   const pl=[];if(disc)pl.push(`المجموع قبل الخصم: ${num(total)} د.أ`,`طلب استخدام نقاط: ${use} نقطة (خصم ${disc} د.أ) — يرجى التأكد من الرصيد`);if($('pFirst').checked)pl.push('أول طلب: +10 نقاط هدية');pl.push(`النقاط المكتسبة من هالطلب: ${earned} نقطة`);
-  const msg=['طلب جديد من موقع روزليا'+(lang==='tr'?' (الزبونة اختارت اللغة التركية)':''),'',...lines,'',...pl,`الإجمالي: ${num(fin)} د.أ`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
+  const msg=['طلب جديد من موقع روزليا'+(lang==='tr'?' (الزبونة اختارت اللغة التركية)':''),'',...lines,'',`مجموع المنتجات: ${num(total)} د.أ`,`التوصيل: ${num(DEL)} د.أ`,...pl,`الإجمالي مع التوصيل: ${num(fin)} د.أ`,'',`الاسم: ${name}`,`الهاتف: ${phone}`,`المدينة: ${$('fc').value||'-'}`,`العنوان: ${$('fa').value.trim()||'-'}`,`ملاحظات: ${$('fnote').value.trim()||'-'}`].join('\n');
   window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 });
 
